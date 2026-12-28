@@ -146,14 +146,17 @@ class Curiosidad(unittest.TestCase):
         self.c("preguntar", "¿Cómo guardas tus copias?", bien=False)
         self.assertIn(f"a partir del {date.today()}", self.indice())
         self.c("preguntada", "1")
-        self.assertIn(f"a partir del {date.today() + timedelta(1)}", self.indice())
-        self.c("preguntada", "2", bien=False)                            # una al día
+        self.assertIn(f"a partir del {date.today()}", self.indice())     # caben más el mismo día
         self.c("respuesta", "1", "En un disco")
         self.assertEqual(self.d()["fichas"][0]["seguridad"], "experiencia")
         with self.m.Cuaderno() as c:
             for x in c.d["preguntas"]:
                 x.update(estado="hecha", hecha=date.today().isoformat())
-            self.assertEqual(c.desde_cuando(), date.today() + timedelta(5))
+            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # dos sin contestar
+            c.d["preguntas"][-1]["estado"] = "contestada"
+            self.assertEqual(c.desde_cuando(), date.today())
+            c.conf["preguntas_al_dia"] = 2
+            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # el tope del día
 
     def test_topes_y_archivo(self):
         with self.m.Cuaderno() as c:

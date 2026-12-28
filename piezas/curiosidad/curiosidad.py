@@ -39,7 +39,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.1"
+VERSION = "0.2"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()
@@ -59,6 +59,8 @@ CONFIG_DE_SERIE = {
     "hora_desde": 9,                      # antes de esta hora no investiga
     "minutos_maximos": 10,
     "tope_por_investigacion": 1.0,        # en dólares de la API; con una suscripción no se cobra, solo limita el uso
+    "preguntas_al_dia": 3,                # a la persona, y nunca más de una al acabar cada trabajo
+    "dias_de_espera": 1,                  # si las dos últimas preguntas no se contestaron
     "palabras_privadas": [],              # nombres, lugares y proyectos que nunca salen del ordenador
     "avisar_de_versiones": True,
     "topes": {"dudas": 30, "fichas": 250, "titulos": 40},
@@ -294,13 +296,14 @@ class Cuaderno:
 
     # --- preguntas
     def desde_cuando(self):
-        """El primer día en que se puede hacer otra pregunta: una al día y, si las dos últimas no se contestaron, cinco días de espera."""
+        """El primer día en que se puede hacer otra pregunta, según los topes de la configuración."""
         hechas = [x for x in self.d["preguntas"] if x.get("hecha")]
         if not hechas:
             return hoy()
         ultima = date.fromisoformat(hechas[-1]["hecha"])
         calladas = len(hechas) >= 2 and all(x["estado"] == "hecha" for x in hechas[-2:])
-        return max(hoy(), ultima + timedelta(days=5 if calladas else 1))
+        de_hoy = sum(x["hecha"] == hoy().isoformat() for x in hechas)
+        return max(hoy(), ultima + timedelta(days=self.conf["dias_de_espera"] if calladas else 1 if de_hoy >= self.conf["preguntas_al_dia"] else 0))
 
     # --- lo que leen siempre los agentes
     def indice(self):

@@ -15,8 +15,9 @@ han ensayado estas normas.
   de sorpresa: serían inventadas.
 - Una duda entra si no se sabe, se puede averiguar y cambiaría algo.
 - Un caso contrario no descarta algo comprobado; dos, sí.
-- Una pregunta al día, al acabar un trabajo, y cinco días de espera tras dos sin
-  contestar.
+- Hasta tres preguntas al día, una como mucho al acabar cada trabajo, y un día de espera
+  tras dos sin contestar. Se ajustan en la configuración. En la 0.1 eran una y cinco días,
+  y con el uso resultó demasiado poco.
 - Topes: 30 dudas, 250 fichas y 40 títulos en el índice. Las dudas caducan a los 60
   días. Las fichas que no caben pasan a un archivo donde se siguen encontrando.
 - `sirve` apunta cuándo algo ha cambiado el trabajo, y el informe aconseja la pausa si
