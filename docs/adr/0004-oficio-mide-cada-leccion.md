@@ -43,4 +43,11 @@ detrás del prompt, y a 1,36 con la hoja delante (14 noches, 107 textos). Las le
 se comprueban al pie de la letra bajaron de 0,74 a 0,10 fallos por texto en las primeras
 noches. No hubo grupo de comparación.
 
+Que delante funcione mejor **no es una regla general**, según lo averiguado el
+28-12-2026: con muchas instrucciones a la vez suelen fallar más las últimas
+([IFScale](https://arxiv.org/abs/2507.11538)), pero en traducción y resumen un estudio
+mejoró al ponerlas después del texto ([Post-Ins](https://arxiv.org/abs/2308.12097)).
+Además, en el proyecto de origen cambiaron a la vez el sitio y el repaso obligatorio: no
+se sabe cuál de los dos lo consiguió. Hipótesis pendiente de comprobar.
+
 El ensayo de esta versión generalizada está en `docs/ensayos.md`.

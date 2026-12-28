@@ -142,7 +142,8 @@ borrar `CURIOSIDAD`.
      en este orden: la salida de `oficio.py hoja AGENTE antes`, su prompt de siempre
      y la de `oficio.py hoja AGENTE despues`. La respuesta se le da por la entrada a
      `oficio.py recoge AGENTE`. Si en una ejecución hace varios trabajos, `--trabajos
-     N`. Las lecciones van **delante**: al final del prompt se cumplen peor.
+     N`. Las lecciones van **delante**: en el proyecto de
+     origen, al final no mejoraron nada. No es una regla general, así que mira la medida.
    - **Si los lanza otro agente en la sesión** (subagentes), escríbele esos mismos
      pasos en las instrucciones del proyecto. Las líneas `APUNTE` y `CORRIGE` de la
      respuesta, las guarda con `recoge`.
