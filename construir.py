@@ -216,13 +216,12 @@ def portada():
 <h1>{NOMBRE}</h1>
 <p class="lema">{LEMA}</p>
 <p>{RESUMEN}</p>
-{dibujo()}
+</div>
+<div class="ventajas">
+{ventajas()}
 </div>
 {selector()}
-</div></section>
-<section class="ancho trio">
-{ventajas()}
-</section>""", "inicio")
+</div></section>""", "inicio")
 
 
 def lista_piezas():
