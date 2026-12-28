@@ -36,8 +36,9 @@ han ensayado estas normas.
 - **Un tope diario de preguntas.** Lo tuvieron la 0.1 (una, y cinco días de espera) y la
   0.2 (tres, y uno). Cualquier cifra es arbitraria: poca para quien contesta y mucha para
   quien no.
-- **Un cupo de previsiones por trabajo.** Dos mediocres podrían ocuparlo y dejar fuera la
-  importante. El freno es la condición: resultado incierto y que saberlo cambie algo.
+- **Un cupo de previsiones por trabajo o de dudas por sesión** (de dudas lo hubo hasta la
+  0.3: dos). Dos mediocres podrían ocuparlo y dejar fuera la
+  importante. El freno son las condiciones para apuntar algo.
 - **Preguntar en medio del trabajo.** Interrumpe a la persona.
 
 ## Consecuencias

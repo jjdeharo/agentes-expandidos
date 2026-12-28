@@ -33,11 +33,11 @@ FECHA_ZIP = (2026, 12, 28, 0, 0, 0)       # fija, para que el mismo contenido d�
 MENU = {"como-encajan": "Cómo encajan", "curiosidad": "Curiosidad", "oficio": "Oficio", "principios": "Principios", "montaje": "Montaje", "novedades": "Novedades"}
 PAGINAS = [*MENU, "piezas", "creditos", "privacidad"]
 
-# Letra: (nombre, para qué sirve, estado, nota)
+# Letra: (nombre, para qué sirve, estado, nota, página)
 PIEZAS = {
-    "m": ("Memoria expandida", "Recuerda los criterios de la persona y los datos ya conocidos.", "Estable", ""),
-    "c": ("Curiosidad expandida", "Apunta dudas y sorpresas, y busca su explicación.", "En pruebas", "Necesita la memoria."),
-    "o": ("Oficio expandido", "Aprende de los errores que se repiten en un trabajo.", "En pruebas", "Se monta en un proyecto."),
+    "m": ("Memoria expandida", "Recuerda los criterios de la persona y los datos ya conocidos.", "Estable", "", MEMORIA),
+    "c": ("Curiosidad expandida", "Apunta dudas y sorpresas, y busca su explicación.", "En pruebas", "Necesita la memoria.", "curiosidad.html"),
+    "o": ("Oficio expandido", "Aprende de los errores que se repiten en un trabajo.", "En pruebas", "Se monta en un proyecto.", "oficio.html"),
 }
 COMBINACIONES = ("m", "o", "mc", "mo", "mco")
 PROGRAMAS = {"curiosidad": RAIZ / "piezas/curiosidad/curiosidad.py", "oficio": RAIZ / "piezas/oficio/oficio.py"}
@@ -112,9 +112,9 @@ def boton_copiar(ident):
 def selector():
     """Las casillas y el prompt que corresponde a lo marcado. Funciona sin JavaScript, con estilos."""
     casillas = "".join(
-        f'<label class="pieza-{x}"><input type="checkbox" id="p-{x}"{" checked" if x == "m" else ""}><span class="ficha"><span class="nombre">{nombre}</span>'
-        f'<span class="estado{" pruebas" if estado == "En pruebas" else ""}">{estado}</span><span class="para">{para}{" " + nota if nota else ""}</span></span></label>'
-        for x, (nombre, para, estado, nota) in PIEZAS.items())
+        f'<div class="opcion"><label><input type="checkbox" id="p-{x}"{" checked" if x == "m" else ""}><span class="ficha"><span class="nombre">{nombre}</span>'
+        f'<span class="estado{" pruebas" if estado == "En pruebas" else ""}">{estado}</span><span class="para">{para}{" " + nota if nota else ""}</span></span></label>' + externos(f'<a href="{destino}">Más sobre {nombre}</a></div>')
+        for x, (nombre, para, estado, nota, destino) in PIEZAS.items())
     cajas = "".join(f'<div class="caja caja-{x}"><div class="prompt"><div class="prompt-cab"><h2>Prompt</h2>{boton_copiar("prompt-" + x)}</div><p id="prompt-{x}">{html.escape(prompt(x))}</p></div></div>'
                     for x in COMBINACIONES)
     return (f'<div class="selector"><fieldset class="piezas"><legend>Piezas que se quieren montar o actualizar</legend>{casillas}</fieldset>'

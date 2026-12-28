@@ -8,7 +8,7 @@ Memoria, curiosidad y oficio para los agentes de inteligencia artificial del ord
 | Pieza | Para qué sirve | Estado |
 |---|---|---|
 | [Memoria expandida](https://github.com/jjdeharo/memoria-expandida) | Recuerda los criterios de la persona y los datos ya conocidos. Tiene su propio repositorio | Estable |
-| Curiosidad expandida | Apunta dudas y sorpresas, y busca su explicación | 0.3, en pruebas |
+| Curiosidad expandida | Apunta dudas y sorpresas, y busca su explicación | 0.3.1, en pruebas |
 | Oficio expandido | Convierte en lecciones los errores que se repiten en un trabajo, y mide si funcionan | 0.1, en pruebas |
 
 **No sirve para los chats**, como ChatGPT, Claude o Gemini en el navegador o en el móvil.

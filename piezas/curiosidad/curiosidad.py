@@ -40,7 +40,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.3"
+VERSION = "0.3.1"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()

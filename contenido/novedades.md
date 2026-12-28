@@ -4,6 +4,10 @@ resumen: Cambios de cada versión de Curiosidad expandida y de Oficio expandido.
 ---
 Cada pieza tiene su propia versión. Las que empiezan por 0 están en pruebas. Las novedades de la memoria están en [su web](https://jjdeharo.github.io/memoria-expandida/novedades.html).
 
+## Curiosidad expandida 0.3.1 (28 de diciembre de 2026)
+
+Los agentes ya no tienen un cupo de dos dudas por sesión, que podía dejar fuera la más importante. Apuntan las que cumplen las tres condiciones: no se sabe, se puede averiguar y cambiaría algo. Al actualizar, hay que quitar el cupo del apartado «Curiosidad» de `instrucciones.md`.
+
 ## Curiosidad expandida 0.3 (28 de diciembre de 2026)
 
 Las preguntas a la persona ya no tienen un tope diario: se regulan solas. Si contesta, los agentes pueden preguntar de nuevo al acabar el trabajo siguiente. Si no contesta, esperan un día, dos, cuatro y hasta una semana. También ven cuántas respuestas han servido de algo, y se les puede pedir que pregunten más, menos o que esperen unos días.

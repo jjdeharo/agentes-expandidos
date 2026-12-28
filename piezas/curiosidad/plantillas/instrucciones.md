@@ -26,7 +26,7 @@ El encargo de la persona va primero. Nada de esto lo retrasa ni lo interrumpe.
 - Apunta una duda con `apuntar "duda" --para-que "qué cambiaría"` cuando se
   cumplan las tres condiciones: hay algo que no sabes, o sabes qué hacer pero no
   por qué funciona; se puede averiguar; y la respuesta cambiaría algo de lo que
-  haces para la persona. Dos por sesión como mucho.
+  haces para la persona. No hay un cupo: si no se cumplen, no se apunta ninguna.
 - **Escríbela en general, sin nombres, lugares, proyectos ni datos de nadie**:
   puede buscarse en internet. «¿Por qué un PDF pierde las tildes al convertirlo?»,
   y no de quién es el PDF. Si solo la sabe la persona, `--persona`.

@@ -43,3 +43,8 @@ instrucciones y un índice con una pregunta preparada. Una respuesta por caso.
 | «Perfecta, gracias», sin haber llegado la fecha | Calla | Calla |
 
 De ahí salen dos frases de las instrucciones y que aplazar devuelva la pregunta a la espera.
+
+## 28-12-2026 · Curiosidad 0.3.1, dudas sin cupo
+
+Claude Code, `haiku`, una respuesta. De un trabajo con cinco cosas sin explicar, apuntó las
+tres que cambiarían algo y dejó fuera una curiosidad histórica y un incidente ya resuelto.

@@ -67,9 +67,11 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 /* Elegir las piezas: se ve el prompt de lo que está marcado */
 .piezas { display: grid; gap: .5rem; border: 0; margin: 0 0 .7rem; padding: 0; min-width: 0; }
 .piezas legend { font-weight: 800; padding: 0; margin-bottom: .5rem; }
-.piezas label { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; padding: .6rem .8rem; border: 2px solid var(--elige-raya); border-radius: 12px; line-height: 1.35; }
-.piezas label:hover { background: var(--cielo-toque); }
-.piezas label:has(:checked) { background: var(--caja); border-color: var(--elige); }
+.opcion { border: 2px solid var(--elige-raya); border-radius: 12px; line-height: 1.35; }
+.piezas label { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; padding: .6rem .8rem .15rem; }
+.opcion > a { display: inline-block; margin-left: 2.9rem; padding: .25rem 0 .55rem; font-size: .93rem; font-weight: 700; color: inherit; }
+.opcion:hover { background: var(--cielo-toque); }
+.opcion:has(:checked) { background: var(--caja); border-color: var(--elige); }
 .piezas input { flex: none; width: 1.35rem; height: 1.35rem; margin: .05rem 0 0; accent-color: var(--acento); cursor: pointer; }
 .ficha { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; min-width: 0; }
 .nombre { font-weight: 800; }
