@@ -27,3 +27,7 @@ Basta con pedírselo al agente. Cada pieza se quita por separado, y sus archivos
 El agente recibe estas instrucciones junto con los archivos. No hace falta leerlas, pero permiten saber con detalle qué cambia en el ordenador.
 
 <!-- montaje-ia -->
+
+## Archivos para la IA
+
+Todos los textos están también en Markdown, con un [índice para la IA](index.md), y reunidos con los programas en un [paquete para descargar](agentes-expandidos.zip).

@@ -39,6 +39,20 @@ PIEZAS = {
     "c": ("Curiosidad expandida", "Apunta dudas y sorpresas, y busca su explicación.", "En pruebas", "Necesita la memoria.", "curiosidad.html"),
     "o": ("Oficio expandido", "Para agentes autónomos: aprenden de los errores que repiten en su trabajo.", "En pruebas", "Se monta en un proyecto.", "oficio.html"),
 }
+VENTAJAS = {
+    "Memoria expandida: un compañero de trabajo": (
+        "El agente se convierte en un auténtico compañero: no hay que explicarle cada vez lo que se está haciendo, porque ya lo sabe.",
+        "Lo que aprende un agente lo saben los demás, aunque sean de distintas empresas.",
+        "Una corrección hecha una vez vale para los trabajos siguientes."),
+    "Curiosidad expandida: un compañero que entiende lo que hace": (
+        "Cuando algo no sale como esperaba, busca el motivo en lugar de probar otra cosa y seguir.",
+        "Con el tiempo sabe más de los temas en los que trabaja la persona, y distingue lo comprobado de lo que solo supone.",
+        "Pregunta a la persona solo lo que no puede averiguar por su cuenta."),
+    "Oficio expandido: un experto en su tarea": (
+        "El agente aprende de sus errores: los que se repiten se convierten en lecciones que lee antes de empezar.",
+        "Se mide si cada lección funciona, y la que no sirve se cambia o se retira.",
+        "Cada agente se especializa en lo suyo, porque recibe solo sus lecciones."),
+}
 COMBINACIONES = ("m", "o", "mc", "mo", "mco")
 PROGRAMAS = {"curiosidad": RAIZ / "piezas/curiosidad/curiosidad.py", "oficio": RAIZ / "piezas/oficio/oficio.py"}
 VERSIONES = {k: re.search(r'^VERSION = "(.+)"', f.read_text(encoding="utf-8"), re.M).group(1) for k, f in PROGRAMAS.items()}
@@ -189,6 +203,13 @@ def plantilla(nombre, titulo, resumen, cuerpo, clase=""):
 """
 
 
+def ventajas():
+    def columna(titulo, lista):
+        pieza, lema = titulo.split(": ")
+        return f'<div><h2>{pieza}: <span>{lema}</span></h2><ul>{"".join(f"<li>{x}</li>" for x in lista)}</ul></div>'
+    return "\n".join(columna(*x) for x in VENTAJAS.items())
+
+
 def portada():
     return plantilla("index", NOMBRE, RESUMEN, f"""<section class="cielo"><div class="ancho portada">
 <div class="presenta">
@@ -200,9 +221,7 @@ def portada():
 {selector()}
 </div></section>
 <section class="ancho trio">
-<div><h2>Curiosidad expandida {VERSIONES["curiosidad"]}</h2><p>Los agentes prevén, se sorprenden y averiguan el motivo. Está en pruebas. <a href="curiosidad.html">Cómo funciona Curiosidad</a></p></div>
-<div><h2>Oficio expandido {VERSIONES["oficio"]}</h2><p>Los errores corregidos se convierten en lecciones, y se mide si funcionan. Está en pruebas. <a href="oficio.html">Cómo funciona Oficio</a></p></div>
-<div><h2>Archivos para la IA</h2><p>Todos los textos están también en Markdown, con un <a href="index.md">índice para la IA</a>, y reunidos con los programas en un <a href="agentes-expandidos.zip">paquete para descargar</a>.</p></div>
+{ventajas()}
 </section>""", "inicio")
 
 
@@ -253,6 +272,7 @@ def en_markdown(nombre):
 
 def indice_ia():
     paginas = "\n".join(f"- [{leer(p)[0]['titulo']}]({URL}{p}.md): {leer(p)[0]['resumen']}" for p in PAGINAS)
+    aporta = "\n\n".join(f"**{x}**\n\n" + "\n".join(f"- {y}" for y in l) for x, l in VENTAJAS.items())
     return f"""# {NOMBRE}
 
 > {LEMA}. {RESUMEN} De Juan José de Haro.
@@ -265,6 +285,10 @@ Si te han pedido montar o poner al día alguna pieza, descarga el paquete con cu
 - [MONTAJE.md]({URL}montaje-ia.md): instrucciones para montar y actualizar, incluidas en el paquete
 - [Memoria expandida]({MEMORIA}index.md): índice de la web de la memoria
 - [Repositorio]({REPO}): el código
+
+## Qué aporta cada pieza
+
+{aporta}
 
 ## Páginas
 
