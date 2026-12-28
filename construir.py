@@ -35,7 +35,7 @@ PAGINAS = [*MENU, "piezas", "creditos", "privacidad"]
 
 # Letra: (nombre, para qué sirve, estado, nota, página)
 PIEZAS = {
-    "m": ("Memoria expandida", "Recuerda los criterios de la persona y los datos ya conocidos.", "Estable", "", MEMORIA),
+    "m": ("Memoria expandida", "Para agentes que ayudan a la persona, en todo o en un ámbito concreto: recuerdan sus criterios y los datos ya conocidos.", "Estable", "", MEMORIA),
     "c": ("Curiosidad expandida", "Apunta dudas y sorpresas, y busca su explicación.", "En pruebas", "Necesita la memoria.", "curiosidad.html"),
     "o": ("Oficio expandido", "Para agentes autónomos: aprenden de los errores que repiten en su trabajo.", "En pruebas", "Se monta en un proyecto.", "oficio.html"),
 }

@@ -12,8 +12,13 @@ Un agente de IA instalado en el ordenador empieza cada sesión sin saber nada de
 
 ## Qué pieza necesita cada agente
 
-- **Los agentes que hablan con la persona** necesitan conocerla: les corresponden Memoria y, si se quiere, Curiosidad. También a los que a veces trabajan solos.
-- **Los agentes autónomos**, que repiten un trabajo sin hablar con ella, necesitan aprender ese trabajo: les corresponde Oficio. Es preferible que no lean la memoria, salvo que su tarea trate de los asuntos de la persona.
+Hay tres grados de especialización, del más general al más concreto:
+
+- **Agente general.** Conoce a la persona y la ayuda en todo lo que hace. Le corresponden Memoria y, si se quiere, Curiosidad.
+- **Agente de ámbito.** También la conoce, pero se centra en un tipo de trabajo, como sus proyectos de programación o la preparación de las clases. Necesita lo mismo, más unas instrucciones propias de ese trabajo. Un ejemplo es la [Arquitectura de Workspace IA](https://elcordones.github.io/arquitectura-workspace-ia/es/), de David Cordones.
+- **Agente de oficio.** Trabaja por su cuenta y repite una tarea. No necesita conocer a nadie, sino hacerla bien y aprender de ella: le corresponde Oficio. Es preferible que no lea la memoria, salvo que su tarea trate de los asuntos de la persona.
+
+Los agentes que a veces trabajan solos y a veces hablan con la persona cuentan como los dos primeros.
 
 Las tres piezas pueden estar en el mismo ordenador, cada una con sus agentes.
 

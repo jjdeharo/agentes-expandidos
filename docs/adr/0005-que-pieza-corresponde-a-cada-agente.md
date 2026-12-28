@@ -12,9 +12,12 @@ memoria de la persona. Hacía falta decir cuándo conviene y cuándo no.
 - El criterio es si el agente **habla con la persona**. Si lo hace, aunque sea a ratos, le
   corresponden Memoria y Curiosidad. Si es autónomo, Oficio, y es preferible que no lea la
   memoria.
+- Se explica con tres grados: general, de ámbito y de oficio. Los dos primeros hablan con la
+  persona. El de ámbito no tiene pieza propia: es la memoria más las instrucciones de ese
+  trabajo, y no hay nada más que instalar.
 - Hablar con otras personas, como en un grupo, no cuenta: ese agente es autónomo.
 - Excepción: el agente autónomo cuya tarea trata de los asuntos de la persona.
-- Se explica en «Cómo encajan» y, en la portada, solo en la descripción de Oficio. La IA
+- Se explica en «Cómo encajan» y, en la portada, en la descripción de Memoria y en la de Oficio. La IA
   que lo monta propone la separación, que no se hace sin el acuerdo de la persona.
 
 ## Alternativas descartadas
