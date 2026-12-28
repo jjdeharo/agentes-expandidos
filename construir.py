@@ -127,8 +127,8 @@ def selector():
     """Las casillas y el prompt que corresponde a lo marcado. Funciona sin JavaScript, con estilos."""
     casillas = "".join(
         f'<div class="opcion"><label><input type="checkbox" id="p-{x}"{" checked" if x == "m" else ""}><span class="ficha"><span class="nombre">{nombre}</span>'
-        f'<span class="estado{" pruebas" if estado == "En pruebas" else ""}">{estado}</span><span class="para">{para}{" " + nota if nota else ""}</span></span></label>' + externos(f'<a href="{destino}">Más sobre {nombre}</a></div>')
-        for x, (nombre, para, estado, nota, destino) in PIEZAS.items())
+        f'<span class="estado{" pruebas" if estado == "En pruebas" else ""}">{estado}</span><span class="para">{para}{" " + nota if nota else ""}</span></span></label></div>'
+        for x, (nombre, para, estado, nota, _) in PIEZAS.items())
     cajas = "".join(f'<div class="caja caja-{x}"><div class="prompt"><div class="prompt-cab"><h2>Prompt</h2>{boton_copiar("prompt-" + x)}</div><p id="prompt-{x}">{html.escape(prompt(x))}</p></div></div>'
                     for x in COMBINACIONES)
     return (f'<div class="selector"><fieldset class="piezas"><legend>Piezas que se quieren montar o actualizar</legend>{casillas}</fieldset>'
@@ -204,10 +204,13 @@ def plantilla(nombre, titulo, resumen, cuerpo, clase=""):
 
 
 def ventajas():
-    def columna(titulo, lista):
+    """Lo que aporta cada pieza, con su dibujo y el enlace a su página."""
+    def bloque(letra, titulo, lista):
         pieza, lema = titulo.split(": ")
-        return f'<div><h2>{pieza}: <span>{lema}</span></h2><ul>{"".join(f"<li>{x}</li>" for x in lista)}</ul></div>'
-    return "\n".join(columna(*x) for x in VENTAJAS.items())
+        dibujo = (RAIZ / "contenido/dibujos" / f"{pieza.split()[0].lower()}.svg").read_text(encoding="utf-8").strip()
+        enlace = externos(f'<a href="{PIEZAS[letra][4]}" aria-label="Más sobre {pieza}">Más sobre {pieza.split()[0]}</a>')
+        return f'<section class="ventaja">{dibujo}<h2>{pieza}: <span>{lema}</span></h2><ul>{"".join(f"<li>{x}</li>" for x in lista)}</ul>{enlace}</section>'
+    return "\n".join(bloque(x, *y) for x, y in zip(PIEZAS, VENTAJAS.items()))
 
 
 def portada():
