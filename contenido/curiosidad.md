@@ -8,9 +8,9 @@ Está en pruebas: funciona, pero puede cambiar con frecuencia.
 
 ## La sorpresa
 
-Un agente suele seguir adelante cuando algo no sale como esperaba, y prueba otra cosa sin averiguar el motivo. Con el cuaderno, antes de una prueba de resultado incierto escribe **una previsión que el resultado pueda desmentir**. Por ejemplo: «si reduzco las imágenes, la página tardará menos de dos segundos en abrirse».
+Un agente suele seguir adelante cuando algo no sale como esperaba, y prueba otra cosa sin averiguar el motivo. Con el cuaderno, **antes de una prueba importante** escribe una previsión que el resultado pueda desmentir. Por ejemplo: «si reduzco las imágenes, la página tardará menos de dos segundos en abrirse». No lo hace en cada paso, solo cuando el resultado es incierto y puede cambiar lo que va a hacer después.
 
-Al conocer el resultado, anota si se ha cumplido. Si no se ha cumplido, la sorpresa se convierte en una duda que pasa delante de las demás. Una sola sorpresa no basta para descartar algo comprobado, ya que puede tener otra causa. A la segunda, el dato deja de darse por seguro.
+Al conocer el resultado, anota si se ha cumplido. Si no se ha cumplido, la sorpresa se convierte en una duda que pasa delante de las demás. Una sola sorpresa no basta para descartar algo comprobado, ya que puede tener otra causa. A la segunda, el dato deja de darse por seguro. El trabajo no se detiene por ello: la duda queda apuntada para más tarde.
 
 ## La curiosidad
 
