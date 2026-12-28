@@ -2,7 +2,7 @@
 titulo: Oficio expandido
 resumen: Los agentes que repiten un trabajo aprenden de los errores que se les corrigen, y se mide si cada lección funciona.
 ---
-**Oficio expandido sirve para agentes que hacen siempre el mismo trabajo dentro de un proyecto.** Los errores que se les corrigen quedan apuntados. Si uno se repite, se convierte en una lección que el agente lee antes de empezar, y después se comprueba si el error ha disminuido.
+**Oficio expandido sirve para agentes autónomos, que hacen siempre el mismo trabajo dentro de un proyecto.** Los errores que se les corrigen quedan apuntados. Si uno se repite, se convierte en una lección que el agente lee antes de empezar, y después se comprueba si el error ha disminuido.
 
 Está en pruebas: funciona, pero puede cambiar con frecuencia.
 
@@ -32,6 +32,8 @@ Las lecciones nunca cambian las normas del trabajo. Además, si el programa fall
 
 - Uno o varios agentes con un prompt propio y un trabajo que se repite.
 - Alguien que los corrija: otro agente, un programa o una persona.
+
+Es preferible que estos agentes [no lean la memoria de la persona](como-encajan.html#los-agentes-autonomos-y-la-memoria), y al montarlo se propone separarlos.
 
 Funciona con cualquier agente de consola, tanto si los agentes se ejecutan desde un programa como si los pone en marcha otro agente durante la sesión.
 

@@ -37,7 +37,7 @@ PAGINAS = [*MENU, "piezas", "creditos", "privacidad"]
 PIEZAS = {
     "m": ("Memoria expandida", "Recuerda los criterios de la persona y los datos ya conocidos.", "Estable", "", MEMORIA),
     "c": ("Curiosidad expandida", "Apunta dudas y sorpresas, y busca su explicación.", "En pruebas", "Necesita la memoria.", "curiosidad.html"),
-    "o": ("Oficio expandido", "Aprende de los errores que se repiten en un trabajo.", "En pruebas", "Se monta en un proyecto.", "oficio.html"),
+    "o": ("Oficio expandido", "Para agentes autónomos: aprenden de los errores que repiten en su trabajo.", "En pruebas", "Se monta en un proyecto.", "oficio.html"),
 }
 COMBINACIONES = ("m", "o", "mc", "mo", "mco")
 PROGRAMAS = {"curiosidad": RAIZ / "piezas/curiosidad/curiosidad.py", "oficio": RAIZ / "piezas/oficio/oficio.py"}

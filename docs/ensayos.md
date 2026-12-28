@@ -44,6 +44,23 @@ instrucciones y un índice con una pregunta preparada. Una respuesta por caso.
 
 De ahí salen dos frases de las instrucciones y que aplazar devuelva la pregunta a la espera.
 
+## 28-12-2026 · Agentes autónomos separados de la memoria
+
+En Linux, con una carpeta de proyecto con una norma y una memoria con un dato
+reconocible, se preguntó a cada programa por las dos cosas, sin herramientas.
+
+| Programa | Sin separar | Separado |
+|---|---|---|
+| Claude Code 2.1.358 | Norma y dato | Solo la norma |
+| Codex 0.180.0 (`CODEX_HOME`) | Norma y dato | Solo la norma |
+| Antigravity 1.6.4 (`HOME`) | Norma y dato | Solo la norma |
+
+`--ignore-user-config` de Codex no basta: sigue leyendo las instrucciones generales. Con
+`--safe-mode`, Claude Code tampoco lee las del proyecto. El dato se buscó en las
+instrucciones generales; en Claude Code, también en el índice de su memoria. En
+Codex se usó la sesión ya iniciada, no una nueva como piden las instrucciones. No se ha
+probado en Windows ni en Mac, ni Antigravity desde una tarea programada.
+
 ## 28-12-2026 · Curiosidad 0.3.1, dudas sin cupo
 
 Claude Code, `haiku`, una respuesta. De un trabajo con cinco cosas sin explicar, apuntó las

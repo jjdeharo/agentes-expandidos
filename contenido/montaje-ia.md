@@ -155,10 +155,40 @@ borrar `CURIOSIDAD`.
    ruta completa: al empezar una sesión, ejecutar `oficio.py aviso` y hacer lo que
    diga; y cuando la persona corrija el trabajo de un agente, apuntarlo con
    `oficio.py apunta AGENTE TIPO "qué ha corregido"`.
-6. Haz un ciclo de verdad con un trabajo real y mira con `apuntes AGENTE` si ha
+6. Si en este ordenador hay una memoria, decide con la persona qué agentes la leen,
+   según «Agentes autónomos y memoria», más abajo.
+7. Haz un ciclo de verdad con un trabajo real y mira con `apuntes AGENTE` si ha
    quedado algo. Que no haya fallos también vale: comprueba que cuenta el trabajo.
-7. `PYTHON OFICIO/oficio.py reglas --fijar`, para guardar el tamaño de los prompts, y
+8. `PYTHON OFICIO/oficio.py reglas --fijar`, para guardar el tamaño de los prompts, y
    `comprobar`. Arregla lo que salga como «FALTA».
+
+### Agentes autónomos y memoria
+
+Un agente que habla con la persona, aunque sea a ratos, conserva la memoria. Uno
+autónomo es mejor que no la lea, salvo que su tarea trate de los asuntos de la
+persona. Dile cuáles son autónomos, propón separarlos y hazlo solo si acepta. En la
+orden que los lanza:
+
+- **Claude Code**: `--setting-sources project,local --settings
+  '{"autoMemoryEnabled":false}'`. Deja también de leer los ajustes generales de la
+  persona: si el agente usaba algún permiso o conector de allí, ponlo en el proyecto.
+- **Codex**: la variable `CODEX_HOME` con una carpeta nueva y privada, fuera del
+  repositorio. Tiene que iniciar sesión en ella la persona, con `CODEX_HOME=CARPETA codex
+  login`. No copies ni enlaces el `auth.json` de siempre: guarda su sesión.
+- **Antigravity** (`agy`): la variable `HOME` con una carpeta nueva, y `--no-server`.
+  Comprueba que conserva la sesión también desde la tarea programada.
+- **Subagentes que lanza otro agente en la sesión**: suelen recibir las mismas
+  instrucciones que ella. Para separarlos hay que lanzarlos desde un programa.
+
+Compruébalo desde la carpeta del proyecto, antes y después: pregúntale, sin
+herramientas, por una norma del proyecto y por un dato que solo esté en la memoria.
+Tiene que conocer la norma y no el dato. Si las opciones han cambiado, míralas en
+`--help`.
+
+Esto evita que la lea al empezar, no que abra sus archivos. Si el agente lee textos
+de desconocidos, dale solo las herramientas y las carpetas que necesite.
+
+### Las lecciones, al principio
 
 Hasta la primera revisión no habrá lecciones. No las inventes para empezar: salen
 de los fallos.
