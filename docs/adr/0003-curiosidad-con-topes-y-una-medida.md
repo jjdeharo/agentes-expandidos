@@ -15,9 +15,14 @@ han ensayado estas normas.
   de sorpresa: serían inventadas.
 - Una duda entra si no se sabe, se puede averiguar y cambiaría algo.
 - Un caso contrario no descarta algo comprobado; dos, sí.
-- Hasta tres preguntas al día, una como mucho al acabar cada trabajo, y un día de espera
-  tras dos sin contestar. Se ajustan en la configuración. En la 0.1 eran una y cinco días,
-  y con el uso resultó demasiado poco.
+- Las preguntas no tienen tope diario: una como mucho al acabar cada trabajo, y el ritmo lo
+  marca la persona. Cada pregunta seguida sin contestar dobla la espera, hasta siete días;
+  una respuesta la quita. El agente ve cuántas de las diez últimas respuestas han cambiado
+  algo, y si son menos de un tercio se le pide más exigencia. Lo que diga la persona
+  (`ritmo`) manda. No se regula por la opinión del agente sobre su pregunta, que siempre le
+  parecerá buena, sino por hechos del cuaderno, que es lo único que comparten las sesiones.
+- La investigación en internet sí conserva un tope fijo: gasta de la suscripción y no hay
+  una respuesta de la persona que la frene.
 - Topes: 30 dudas, 250 fichas y 40 títulos en el índice. Las dudas caducan a los 60
   días. Las fichas que no caben pasan a un archivo donde se siguen encontrando.
 - `sirve` apunta cuándo algo ha cambiado el trabajo, y el informe aconseja la pausa si
@@ -28,6 +33,9 @@ han ensayado estas normas.
 
 - **Calcular la energía libre o la sorpresa.** Haría falta un modelo de probabilidad que
   no existe; sería una apariencia de rigor.
+- **Un tope diario de preguntas.** Lo tuvieron la 0.1 (una, y cinco días de espera) y la
+  0.2 (tres, y uno). Cualquier cifra es arbitraria: poca para quien contesta y mucha para
+  quien no.
 - **Preguntar en medio del trabajo.** Interrumpe a la persona.
 
 ## Consecuencias
@@ -40,3 +48,7 @@ palabras con el índice lleno.
 Las normas funcionan en las pruebas del programa. **Queda por comprobar si mejora el
 trabajo diario**: es la razón de que esté en pruebas. Se verá con `informe`, por las
 averiguaciones que hayan cambiado algo.
+
+Que el ritmo se ajuste bien con respuestas reales es también una hipótesis: al principio
+hay pocas con las que regularse, y los umbrales (diez respuestas, un tercio) son una
+estimación.

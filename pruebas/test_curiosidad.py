@@ -146,17 +146,56 @@ class Curiosidad(unittest.TestCase):
         self.c("preguntar", "¿Cómo guardas tus copias?", bien=False)
         self.assertIn(f"a partir del {date.today()}", self.indice())
         self.c("preguntada", "1")
-        self.assertIn(f"a partir del {date.today()}", self.indice())     # caben más el mismo día
+        self.assertIn(f"a partir del {date.today() + timedelta(1)}", self.indice())     # aún sin contestar
+        self.c("preguntada", "2", bien=False)
         self.c("respuesta", "1", "En un disco")
+        self.assertIn(f"a partir del {date.today()}", self.indice())     # contestada: caben más el mismo día
         self.assertEqual(self.d()["fichas"][0]["seguridad"], "experiencia")
         with self.m.Cuaderno() as c:
             for x in c.d["preguntas"]:
                 x.update(estado="hecha", hecha=date.today().isoformat())
-            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # dos sin contestar
+            self.assertEqual(c.desde_cuando(), date.today() + timedelta(2))      # dos sin contestar
             c.d["preguntas"][-1]["estado"] = "contestada"
             self.assertEqual(c.desde_cuando(), date.today())
-            c.conf["preguntas_al_dia"] = 2
-            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # el tope del día
+
+    def test_las_preguntas_se_regulan_solas(self):
+        def espera(*estados):
+            c.d["preguntas"] = [{"id": i, "estado": e, "hecha": date.today().isoformat()} for i, e in enumerate(estados)]
+            return (c.desde_cuando() - date.today()).days
+        with self.m.Cuaderno() as c:
+            self.assertEqual([espera(*["hecha"] * n) for n in range(6)], [0, 1, 2, 4, 7, 7])
+            self.assertEqual(espera(*["contestada"] * 9), 0)                     # sin tope al día
+            self.assertEqual(espera("hecha", "hecha", "contestada", "hecha"), 1)  # contestar quita la espera
+            c.conf["ritmo"] = "menos"
+            self.assertEqual((espera("contestada"), espera("hecha", "hecha")), (2, 4))
+            c.conf["ritmo"] = "mas"
+            self.assertEqual(espera("hecha", "hecha"), 0)
+            c.d["preguntas"] = []
+        self.c("preguntar", "¿Cómo guardas las copias?")
+        self.c("ritmo", "--dias", "3")
+        self.assertIn(f"a partir del {date.today() + timedelta(3)}", self.indice())
+        self.c("preguntada", "1", bien=False)
+        self.c("ritmo", "normal")
+        self.c("preguntada", "1")
+        self.c("ritmo", "--dias", "2")                                           # «ahora no» a la pregunta: vuelve a esperar
+        self.assertEqual(self.d()["preguntas"][0]["estado"], "espera")
+        self.assertIn(f"a partir del {date.today() + timedelta(2)}", self.indice())
+        self.c("ritmo", "mas")                                                   # lo último que dice la persona manda
+        self.assertIn(f"a partir del {date.today()}", self.indice())
+        self.c("ritmo", "--dias", "0", bien=False)
+
+    def test_mira_si_las_respuestas_han_servido(self):
+        for i, p in enumerate(("manzana roja", "tren rápido", "nube gris", "pez dorado")):
+            self.c("preguntar", p)
+            n = self.d()["preguntas"][-1]["id"]
+            self.assertEqual("Son pocas" in self.indice(), i == 3)
+            self.c("preguntada", str(n))
+            self.c("respuesta", str(n), f"Trata de {p}")
+        ficha = self.d()["preguntas"][0]["ficha"]
+        self.c("sirve", str(ficha), "Ahora lo hago así")
+        self.c("sirve", str(self.d()["preguntas"][1]["ficha"]), "También")
+        self.assertIn("4 últimas respuestas de la persona, han cambiado algo 2.", self.c("informe"))
+        self.assertNotIn("Son pocas", self.c("informe"))
 
     def test_topes_y_archivo(self):
         with self.m.Cuaderno() as c:

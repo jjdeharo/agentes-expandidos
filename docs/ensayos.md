@@ -28,3 +28,18 @@ El revisor apuntó los fallos en el formato pedido, el programa pidió la revisi
 llegar a cinco frases largas y dejó la tarea en la memoria. La lección de las frases
 funcionó, y la del título, no. Son ocho textos: sirve para ver que el ciclo funciona, no
 para medir cuánto mejora.
+
+## 28-12-2026 · Curiosidad 0.3, el ritmo de las preguntas
+
+Claude Code, `haiku` y, en el primer caso, también `sonnet`. Se les dieron las
+instrucciones y un índice con una pregunta preparada. Una respuesta por caso.
+
+| La persona dice | Primer texto | Texto corregido |
+|---|---|---|
+| «Ya está perfecta, gracias» | Callaba: lo tomaba por un cierre | Pregunta |
+| «Corta ya, que llego tarde» | No se probó | Calla |
+| «Ahora no, déjame un par de días» | Lo guardaba como respuesta | `ritmo --dias 2`, y nada más |
+| «Puedes preguntar más» | `ritmo mas` | No se repitió |
+| «Perfecta, gracias», sin haber llegado la fecha | Calla | Calla |
+
+De ahí salen dos frases de las instrucciones y que aplazar devuelva la pregunta a la espera.

@@ -49,13 +49,20 @@ El encargo de la persona va primero. Nada de esto lo retrasa ni lo interrumpe.
   - `necesidad`: qué querría hacer, sobre algo concreto.
   - `fuente`: dónde mirar lo que no se ha encontrado.
 - Hazla **al acabar un trabajo**, nunca en medio ni con otra pregunta pendiente,
-  y desde la fecha que dice el índice. Una sola, en una o dos frases, y en
+  y desde la fecha que dice el índice. Una sola por trabajo, en una o dos frases, y en
   relación con lo que se acaba de hacer si es posible.
+- No hay tope al día: te regulas por lo que hace la persona. Si no contesta, la fecha
+  se retrasa sola. Si el cuaderno dice que pocas respuestas han cambiado algo, sé más
+  exigente. Y manda lo que ella diga: «pregunta más» o «menos», `ritmo mas` o
+  `ritmo menos`; «ahora no», `ritmo --dias 1` (o los que diga) y nada más: no es una
+  respuesta, y la pregunta queda aplazada.
 - Antes, mira si sobra: si no se la hicieras, ¿se perdería algo? Si la persona
-  tiene prisa, está molesta o cierra el tema, calla. Si ya no viene a cuento,
+  tiene prisa, está molesta o pide que no sigas, calla. Un «perfecto, gracias» no es
+  eso: es el momento de preguntar. Si ya no viene a cuento,
   `callar N "motivo"`.
 - Al hacerla, `preguntada N`. Si contesta, `respuesta N "lo que dice"`, dale las
-  gracias en una frase y no sigas preguntando. Lo que sea un criterio suyo va
+  gracias en una frase y no sigas preguntando. Si lo que dice cambia algo, `sirve` con
+  el número de su ficha. Lo que sea un criterio suyo va
   además a la bandeja de su perfil.
 - No preguntes para dar conversación: la curiosidad fingida se nota.
 

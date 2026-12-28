@@ -17,6 +17,7 @@ Preguntas a la persona:
   preguntada N              se le acaba de hacer
   respuesta N "TEXTO"       lo que ha contestado (--pista: solo dice dónde mirar)
   callar N "MOTIVO"         no merece la pena hacérsela
+  ritmo mas|normal|menos    lo que pida la persona (--dias N: ninguna pregunta hasta entonces)
 Lo demás:
   investigar                investiga una duda en internet, si hoy toca (lo lanza la tarea programada)
   informe · ver · pausar · seguir · version · comprobar · conectar · desconectar · crear CARPETA
@@ -39,7 +40,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.2"
+VERSION = "0.3"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()
@@ -59,8 +60,8 @@ CONFIG_DE_SERIE = {
     "hora_desde": 9,                      # antes de esta hora no investiga
     "minutos_maximos": 10,
     "tope_por_investigacion": 1.0,        # en dólares de la API; con una suscripción no se cobra, solo limita el uso
-    "preguntas_al_dia": 3,                # a la persona, y nunca más de una al acabar cada trabajo
-    "dias_de_espera": 1,                  # si las dos últimas preguntas no se contestaron
+    "ritmo": "normal",                    # el de las preguntas a la persona, si ella pide otro: mas o menos
+    "sin_preguntas_hasta": "",            # la fecha, si ha dicho «ahora no»
     "palabras_privadas": [],              # nombres, lugares y proyectos que nunca salen del ordenador
     "avisar_de_versiones": True,
     "topes": {"dudas": 30, "fichas": 250, "titulos": 40},
@@ -68,6 +69,7 @@ CONFIG_DE_SERIE = {
 CADUCA, INTENTOS, BASTAN = 60, 2, 2       # días que espera una duda; veces que se investiga; casos que tumban una ficha comprobada
 REVISAR = {"comprobado": 120, "experiencia": 240, "suposicion": 45}      # días hasta volver a mirar una ficha
 LARGO = {"duda": 300, "titulo": 200, "texto": 1400}                      # caracteres
+ESPERA_MAXIMA = 7                         # días sin preguntar, por muchas preguntas que se queden sin contestar
 MOTIVOS = ("desmentir", "experiencia", "criterio", "necesidad", "fuente")
 VACIAS = set("a al algo con como cual cuando de del desde donde el ella en entre es esta este esto ha hay la las le lo los mas me mi muy no o para"
              " pero por porque que se si sin sobre son su sus tan te the un una uno unas unos y ya and for of to is in".split())
@@ -257,6 +259,9 @@ class Cuaderno:
         for x in self.d["dudas"]:
             if x.get("ficha") in ids:
                 x["ficha"] = f["id"]
+        for x in self.d["preguntas"]:
+            if x.get("ficha") in ids:
+                x["ficha"] = f["id"]
         self.anota("ficha", f["id"])
         return f
 
@@ -296,14 +301,26 @@ class Cuaderno:
 
     # --- preguntas
     def desde_cuando(self):
-        """El primer día en que se puede hacer otra pregunta, según los topes de la configuración."""
-        hechas = [x for x in self.d["preguntas"] if x.get("hecha")]
-        if not hechas:
-            return hoy()
-        ultima = date.fromisoformat(hechas[-1]["hecha"])
-        calladas = len(hechas) >= 2 and all(x["estado"] == "hecha" for x in hechas[-2:])
-        de_hoy = sum(x["hecha"] == hoy().isoformat() for x in hechas)
-        return max(hoy(), ultima + timedelta(days=self.conf["dias_de_espera"] if calladas else 1 if de_hoy >= self.conf["preguntas_al_dia"] else 0))
+        """El primer día en que se puede hacer otra pregunta. No hay tope: lo regula la persona al contestar o no.
+        Cada pregunta seguida sin contestar dobla la espera (1, 2, 4 días…), y una respuesta la quita."""
+        ritmo, dia = self.conf["ritmo"], max(hoy().isoformat(), self.conf["sin_preguntas_hasta"])
+        hechas = sorted((x for x in self.d["preguntas"] if x.get("hecha")), key=lambda x: x["hecha"])      # sorted respeta el orden de las del mismo día
+        if hechas and ritmo != "mas":
+            calladas = next((i for i, x in enumerate(reversed(hechas)) if x["estado"] != "hecha"), len(hechas))
+            espera = 2 ** min(calladas - 1, 9) if calladas else 0
+            if ritmo == "menos":
+                espera = max(2, espera * 2)
+            dia = max(dia, (date.fromisoformat(hechas[-1]["hecha"]) + timedelta(days=min(espera, ESPERA_MAXIMA))).isoformat())
+        return date.fromisoformat(dia)
+
+    def provecho(self):
+        """Cuántas de las últimas respuestas han cambiado algo: lo que tiene que mirar un agente antes de preguntar."""
+        l = [x for x in self.d["preguntas"] if x["estado"] == "contestada" and x.get("ficha")][-10:]
+        if len(l) < 3:
+            return ""
+        utiles = sum(bool(x.get("sirvio")) for x in l)
+        return f"De las {len(l)} últimas respuestas de la persona, han cambiado algo {utiles}." + (
+            " Son pocas: pregunta solo si sabes decir qué harás distinto según lo que conteste." if utiles * 3 < len(l) else "")
 
     # --- lo que leen siempre los agentes
     def indice(self):
@@ -315,6 +332,7 @@ class Cuaderno:
         if esperan:
             x = min(esperan, key=lambda x: (x["motivo"] != "desmentir", x["fecha"]))
             s += ["", f"## Pregunta para la persona, a partir del {self.desde_cuando().isoformat()}", "", f"- {x['id']} ({x['motivo']}): {x['pregunta']}"]
+            s += ["", self.provecho()] if self.provecho() else []
         atascadas = [x for x in d["dudas"] if x.get("persona") or x["intentos"] >= INTENTOS]
         if atascadas and not esperan:
             s += ["", "## No se ha averiguado; quizá la persona lo sepa", "", *(f"- {x['id']}: {x['duda']}" for x in atascadas[:3])]
@@ -423,6 +441,9 @@ def orden_sirve(a):
     with Cuaderno() as c:
         lista = "fichas" if any(x["id"] == a.id for x in c.d["fichas"]) else "previsiones"
         c.uno(lista, a.id).setdefault("sirvio", []).append(limpia(a.que, LARGO["duda"], "qué ha cambiado"))
+        for x in c.d["preguntas"]:
+            if x.get("ficha") == a.id:
+                x["sirvio"] = True                           # preguntarlo valió la pena
         c.anota("sirve", a.id)
     print("Anotado.")
 
@@ -443,8 +464,8 @@ def orden_preguntar(a):
             c.uno("dudas", a.duda)
         x = {"id": c.numero(), "fecha": hoy().isoformat(), "pregunta": p, "motivo": a.motivo, "duda": a.duda, "estado": "espera"}
         c.d["preguntas"].append(x)
-        desde = c.desde_cuando()
-    print(f"Pregunta {x['id']}, preparada. Se puede hacer desde el {desde.isoformat()}, al acabar un trabajo.")
+        desde, provecho = c.desde_cuando(), c.provecho()
+    print(f"Pregunta {x['id']}, preparada. Se puede hacer desde el {desde.isoformat()}, al acabar un trabajo. {provecho}".strip())
 
 
 def orden_preguntada(a):
@@ -471,9 +492,10 @@ def orden_respuesta(a):
             print(f"La duda {duda['id']} se volverá a investigar con esa pista.")
         else:
             f = c.ficha(x["pregunta"][:LARGO["titulo"]], texto, "experiencia", origen="persona")
+            x["ficha"] = f["id"]
             if duda:
                 c.d["dudas"].remove(duda)
-            print(f"Ficha {f['id']}, como experiencia de la persona. Si es un criterio suyo, apúntalo también en su memoria.")
+            print(f"Ficha {f['id']}, como experiencia de la persona. Si cambia lo que haces, ahora o más adelante: sirve {f['id']} \"qué ha cambiado\". Si es un criterio suyo, apúntalo también en su memoria.")
 
 
 def orden_callar(a):
@@ -481,6 +503,18 @@ def orden_callar(a):
         c.uno("preguntas", a.id)["estado"] = "callada"
         c.anota("callada", a.id)
     print("No se le hará.")
+
+
+def orden_ritmo(a):
+    hasta = (hoy() + timedelta(days=a.dias)).isoformat() if a.dias else ""
+    c = configuracion()
+    escribir(CONFIG, a_json({**c, "ritmo": a.ritmo or c["ritmo"], "sin_preguntas_hasta": hasta}))
+    with Cuaderno() as c:                                    # rehace el índice
+        for x in c.d["preguntas"]:
+            if a.dias and x["estado"] == "hecha" and x["hecha"] == hoy().isoformat():
+                x["estado"] = "espera"                       # «ahora no» aplaza la pregunta: ni es una respuesta ni se pierde
+                del x["hecha"]
+        print(f"Ritmo de las preguntas: {c.conf['ritmo']}. La siguiente, desde el {c.desde_cuando().isoformat()}.")
 
 
 # ----------------------------------------------------------------- investigación
@@ -619,12 +653,14 @@ def orden_ver(a):
 def orden_informe(a):
     with Cuaderno() as c:
         desde = (hoy() - timedelta(days=a.dias)).isoformat()
-        h = [x for x in c.d["historia"] if x[0] > desde]
+        h, provecho = [x for x in c.d["historia"] if x[0] > desde], c.provecho()
     n = lambda *que: sum(1 for x in h if x[1] in que)  # noqa: E731
     si, no = n("prevision-si"), n("prevision-no", "prevision-parte")
     print(f"Últimos {a.dias} días:\n- Dudas nuevas: {n('duda')}. Resueltas: {n('resuelta', 'resuelta-sesion')} ({n('resuelta')} en internet). Intentos sin resultado: {n('sin-resolver')}."
           f"\n- Averiguaciones que han cambiado algo: {n('sirve')}.\n- Previsiones cumplidas: {si}. No cumplidas del todo: {no}."
           f"\n- Preguntas hechas: {n('preguntada')}. Contestadas: {n('contestada')}. Descartadas antes de hacerlas: {n('callada')}.")
+    if provecho:
+        print(f"- {provecho}")
     if si + no >= 10 and not no:
         print("- Todas las previsiones se han cumplido: probablemente son demasiado vagas.")
     if n("resuelta", "resuelta-sesion") >= 10 and not n("sirve"):
@@ -788,6 +824,7 @@ def main():
     orden("preguntada", orden_preguntada, ("id", num))
     orden("respuesta", orden_respuesta, ("id", num), ("texto", texto), ("--pista", {"action": "store_true"}))
     orden("callar", orden_callar, ("id", num), ("motivo", texto))
+    orden("ritmo", orden_ritmo, ("ritmo", {"nargs": "?", "choices": ("mas", "normal", "menos")}), ("--dias", {"type": int, "choices": range(1, 366), "metavar": "N"}))
     orden("investigar", orden_investigar, ("--ya", {"action": "store_true"}), ("--preparar", {"action": "store_true"}))
     orden("informe", orden_informe, ("--dias", {"type": int, "default": 28}))
     orden("ver", orden_ver)

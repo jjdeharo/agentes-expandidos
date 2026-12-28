@@ -26,7 +26,14 @@ La explicación se guarda en una ficha que indica si está comprobada, si es una
 
 ## Las preguntas a la persona
 
-Los agentes pueden hacer **hasta tres preguntas al día, y solo una al terminar cada trabajo**. Antes tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet. Si dos preguntas seguidas quedan sin contestar, esperan al día siguiente. Los dos límites se pueden cambiar pidiéndoselo al agente.
+Los agentes pueden hacer **una pregunta al terminar cada trabajo**, nunca en medio. Antes tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
+
+No hay un número máximo al día, porque el ritmo se regula según la reacción de la persona:
+
+- **Si contesta**, pueden volver a preguntar al acabar el trabajo siguiente.
+- **Si no contesta**, esperan cada vez más: un día, dos, cuatro y, como máximo, una semana. Una respuesta devuelve el ritmo normal.
+- **Si las respuestas no cambian nada en el trabajo**, el cuaderno se lo advierte a los agentes para que elijan mejor las preguntas.
+- **Si la persona dice «ahora no», «pregunta más» o «pregunta menos»**, se hace lo que ha dicho.
 
 Una pregunta útil puede ser: «He supuesto que las fichas se imprimen en blanco y negro, ¿hay algún caso en que se usen en color?».
 
