@@ -1,0 +1,30 @@
+# Ensayos con modelos de verdad
+
+Las pruebas de `pruebas/` no llaman a ningún modelo. Aquí se apunta lo que se ha
+comprobado con ellos.
+
+## 28-12-2026 · Curiosidad 0.1, una investigación
+
+Claude Code, modelo `sonnet`. Duda: por qué algunas tildes se guardan como dos caracteres
+y al buscar un nombre de archivo no aparece. Resuelta en 33 segundos, con tres páginas
+abiertas (Unicode, Apple y un blog técnico) y con los casos en los que no se cumple.
+Equivale a 0,07 $ de la API.
+
+Una sorpresa sin contexto («ha fallado en Mac») quedó sin resolver: fuera del trabajo no se
+sabe de qué habla. Desde entonces, las sorpresas de un trabajo no se investigan en internet.
+
+## 28-12-2026 · Oficio 0.1, un ciclo completo
+
+Claude Code, modelo `haiku`. Un redactor escribe una noticia para un boletín y un revisor
+la corrige con tres normas que el redactor no conoce. Cuatro temas sin lecciones y los
+mismos cuatro con dos lecciones.
+
+| | Sin lecciones | Con lecciones |
+|---|---|---|
+| Frases de más de 20 palabras (contadas por un programa) | 10 | 1 |
+| Títulos de más de ocho palabras | 2 de 4 | 2 de 4 |
+
+El revisor apuntó los fallos en el formato pedido, el programa pidió la revisión al
+llegar a cinco frases largas y dejó la tarea en la memoria. La lección de las frases
+funcionó, y la del título, no. Son ocho textos: sirve para ver que el ciclo funciona, no
+para medir cuánto mejora.

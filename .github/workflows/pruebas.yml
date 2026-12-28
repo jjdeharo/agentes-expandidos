@@ -1,0 +1,28 @@
+name: Pruebas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  programa:
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu-22.04, windows-latest, macos-latest]   # 22.04: la última con Python 3.9
+        python: ["3.9", "3.14"]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover pruebas -v
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install markdown ruff
+      - run: ruff check --select E,F,B --ignore E501,E702,E731,B905,E741 .
+      - run: python construir.py
