@@ -44,10 +44,10 @@ VENTAJAS = {
         "El agente se convierte en un auténtico compañero: no hay que explicarle cada vez lo que se está haciendo, porque ya lo sabe.",
         "Lo que aprende un agente lo saben los demás, aunque sean de distintas empresas.",
         "Una corrección hecha una vez vale para los trabajos siguientes."),
-    "Curiosidad expandida: un compañero que entiende lo que hace": (
-        "Cuando algo no sale como esperaba, busca el motivo en lugar de probar otra cosa y seguir.",
-        "Con el tiempo sabe más de los temas en los que trabaja la persona, y distingue lo comprobado de lo que solo supone.",
-        "Pregunta a la persona solo lo que no puede averiguar por su cuenta."),
+    "Curiosidad expandida: un compañero que sabe lo que no sabe": (
+        "No da por hecho lo que solo supone: cuando ignora algo, lo apunta y lo averigua, y así se evitan errores que parecen aciertos.",
+        "Si algo no sale como esperaba, busca el motivo, para no volver a tropezar con lo mismo.",
+        "Con el tiempo sabe más de los temas en los que trabaja la persona, y le pregunta solo lo que no puede averiguar."),
     "Oficio expandido: un experto en su tarea": (
         "El agente aprende de sus errores: los que se repiten se convierten en lecciones que lee antes de empezar.",
         "Se mide si cada lección funciona, y la que no sirve se cambia o se retira.",
