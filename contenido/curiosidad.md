@@ -26,12 +26,12 @@ La explicación se guarda en una ficha que indica si está comprobada, si es una
 
 ## Las preguntas a la persona
 
-Los agentes pueden hacer **una pregunta al terminar cada trabajo**, nunca en medio. Antes tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
+Al terminar un trabajo, los agentes repasan qué han tenido que suponer sobre la persona. Si una suposición equivocada cambiaría su forma de trabajar, se lo preguntan. También pueden preguntar a mitad, sin detenerse, con **dos preguntas por trabajo como máximo**. Las que quedan sin contestar se repiten en el mensaje final, porque lo que se escribe durante el trabajo a menudo no se lee. Antes de preguntar tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
 
 No hay un número máximo al día, porque el ritmo se regula según la reacción de la persona:
 
-- **Si contesta**, pueden volver a preguntar al acabar el trabajo siguiente.
-- **Si no contesta**, esperan cada vez más: un día, dos, cuatro y, como máximo, una semana. Una respuesta devuelve el ritmo normal.
+- **Si contesta**, pueden volver a preguntar en el trabajo siguiente.
+- **Si no contesta**, repiten la pregunta otro día, una sola vez, y esperan cada vez más para hacer otras: un día, dos, cuatro y, como máximo, una semana. Una respuesta devuelve el ritmo normal.
 - **Si las respuestas no cambian nada en el trabajo**, el cuaderno se lo advierte a los agentes para que elijan mejor las preguntas.
 - **Si la persona dice «ahora no», «pregunta más» o «pregunta menos»**, se hace lo que ha dicho.
 

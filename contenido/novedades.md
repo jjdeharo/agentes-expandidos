@@ -4,6 +4,12 @@ resumen: Cambios de cada versión de Curiosidad expandida y de Oficio expandido.
 ---
 Cada pieza tiene su propia versión. Las que empiezan por 0 están en pruebas. Las novedades de la memoria están en [su web](https://jjdeharo.github.io/memoria-expandida/novedades.html).
 
+## Curiosidad expandida 0.4 (29 de diciembre de 2026)
+
+Los agentes casi nunca preguntaban. Ahora, al acabar un trabajo, repasan qué han tenido que suponer sobre la persona y preguntan si equivocarse en eso cambiaría su forma de trabajar. También pueden preguntar a mitad del trabajo, sin detenerse, hasta dos veces en total. Como esos mensajes intermedios a menudo no se leen, repiten al final las preguntas sin contestar y, si hace falta, una vez más otro día.
+
+Al actualizar, hay que sustituir `curiosidad.py` e incorporar los cambios del apartado «Preguntar a la persona» de `instrucciones.md`.
+
 ## Curiosidad expandida 0.3.1 (28 de diciembre de 2026)
 
 Los agentes ya no tienen un cupo de dos dudas por sesión, que podía dejar fuera la más importante. Apuntan las que cumplen las tres condiciones: no se sabe, se puede averiguar y cambiaría algo. Al actualizar, hay que quitar el cupo del apartado «Curiosidad» de `instrucciones.md`.

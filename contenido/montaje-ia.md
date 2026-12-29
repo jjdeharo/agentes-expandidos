@@ -208,6 +208,6 @@ Deshacer los cambios del punto 4 y del 5 y, si la persona lo confirma, borrar
 ## 5. Contárselo a la persona
 
 En pocas líneas: qué has montado y dónde, en qué versión, y que Curiosidad y Oficio
-están en pruebas. Qué notará (alguna pregunta al acabar un trabajo; un resumen de las
+están en pruebas. Qué notará (alguna pregunta durante un trabajo o al acabarlo; un resumen de las
 lecciones nuevas), qué sale del ordenador, cómo se pone en pausa y cómo se quita. Lo
 que no hayas podido comprobar, dilo. Borra las carpetas de los paquetes.

@@ -145,22 +145,28 @@ class Curiosidad(unittest.TestCase):
         self.c("preguntar", "¿Qué te hace falta para dar clase?", "--motivo", "necesidad")
         self.c("preguntar", "¿Cómo guardas tus copias?", bien=False)
         self.assertIn(f"a partir del {date.today()}", self.indice())
+        self.c("preguntar", "¿Imprimes en color?")
         self.c("preguntada", "1")
-        self.assertIn(f"a partir del {date.today() + timedelta(1)}", self.indice())     # aún sin contestar
-        self.c("preguntada", "2", bien=False)
+        self.assertIn("Ya estaba", self.c("preguntada", "1"))            # repetirla en el mensaje final no cuenta otra vez
+        self.c("preguntada", "2")                                        # caben dos sin contestar el mismo día
+        self.assertIn(f"a partir del {date.today() + timedelta(1)}", self.indice())
+        self.c("preguntada", "3", bien=False)
         self.c("respuesta", "1", "En un disco")
         self.assertIn(f"a partir del {date.today()}", self.indice())     # contestada: caben más el mismo día
         self.assertEqual(self.d()["fichas"][0]["seguridad"], "experiencia")
         with self.m.Cuaderno() as c:
             for x in c.d["preguntas"]:
                 x.update(estado="hecha", hecha=date.today().isoformat())
-            self.assertEqual(c.desde_cuando(), date.today() + timedelta(2))      # dos sin contestar
+            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # varias del mismo día cuentan como un día
             c.d["preguntas"][-1]["estado"] = "contestada"
             self.assertEqual(c.desde_cuando(), date.today())
 
     def test_las_preguntas_se_regulan_solas(self):
         def espera(*estados):
-            c.d["preguntas"] = [{"id": i, "estado": e, "hecha": date.today().isoformat()} for i, e in enumerate(estados)]
+            # La última, hoy, y con otra del mismo día: así no queda sitio para la segunda.
+            dias = [(date.today() - timedelta(len(estados) - 1 - i)).isoformat() for i in range(len(estados))]
+            l = list(zip(estados, dias)) + list(zip(estados[-1:], dias[-1:]))
+            c.d["preguntas"] = [{"id": i, "estado": e, "hecha": f} for i, (e, f) in enumerate(l)]
             return (c.desde_cuando() - date.today()).days
         with self.m.Cuaderno() as c:
             self.assertEqual([espera(*["hecha"] * n) for n in range(6)], [0, 1, 2, 4, 7, 7])
@@ -183,6 +189,31 @@ class Curiosidad(unittest.TestCase):
         self.c("ritmo", "mas")                                                   # lo último que dice la persona manda
         self.assertIn(f"a partir del {date.today()}", self.indice())
         self.c("ritmo", "--dias", "0", bien=False)
+
+    def test_repite_una_vez_lo_que_no_se_contesta(self):
+        def en(dias):                                                            # como si hubieran pasado esos días
+            with self.m.Cuaderno() as c:
+                for x in c.d["preguntas"]:
+                    x["dias"] = [(date.fromisoformat(f) - timedelta(dias)).isoformat() for f in x["dias"]]
+                    x["hecha"] = x["dias"][-1]
+            return self.indice()
+        self.c("preguntar", "¿Cómo guardas las copias?")
+        self.c("preguntada", "1")
+        self.assertIn(f"1, desde el {date.today() + timedelta(1)}", self.indice())
+        self.assertIn(f"1, desde el {date.today()}", en(1))
+        self.c("preguntada", "1")
+        self.assertNotIn("sin contestar", self.indice())
+        self.assertNotIn("sin contestar", en(1))
+        self.c("preguntada", "1", bien=False)
+        self.assertEqual(len(self.d()["preguntas"][0]["dias"]), 2)
+        self.c("respuesta", "1", "En un disco")                                  # aunque conteste tarde
+
+    def test_una_pregunta_vieja_no_se_repite(self):
+        self.c("preguntar", "¿Cómo guardas las copias?")
+        self.c("preguntada", "1")
+        with self.m.Cuaderno() as c:
+            c.d["preguntas"][0]["hecha"] = (date.today() - timedelta(self.m.REPETIR + 1)).isoformat()
+        self.assertNotIn("sin contestar", self.indice())
 
     def test_mira_si_las_respuestas_han_servido(self):
         for i, p in enumerate(("manzana roja", "tren rápido", "nube gris", "pez dorado")):

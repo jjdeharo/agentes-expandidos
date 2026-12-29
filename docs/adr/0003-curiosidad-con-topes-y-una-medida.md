@@ -1,6 +1,6 @@
 # 3. Curiosidad con topes, con previsiones que pueden fallar y con una medida
 
-Fecha: 2026-12-28 · Estado: aceptada
+Fecha: 2026-12-28 · Actualizada: 2026-12-29 · Estado: aceptada
 
 ## Contexto
 
@@ -15,9 +15,16 @@ han ensayado estas normas.
   de sorpresa: serían inventadas.
 - Una duda entra si no se sabe, se puede averiguar y cambiaría algo.
 - Un caso contrario no descarta algo comprobado; dos, sí.
-- Las preguntas no tienen tope diario: una como mucho al acabar cada trabajo, y el ritmo lo
-  marca la persona. Cada pregunta seguida sin contestar dobla la espera, hasta siete días;
-  una respuesta la quita. El agente ve cuántas de las diez últimas respuestas han cambiado
+- La pregunta sale de una suposición: al acabar un trabajo, el agente repasa qué ha tenido que
+  suponer de la persona. Es un paso concreto; con solo las condiciones para no preguntar,
+  callar parecía siempre lo correcto.
+- Puede preguntar también a mitad, sin detener el trabajo, y dos veces por trabajo como mucho.
+  Lo escrito a mitad muchas veces no se lee, así que lo que no se conteste se repite en el
+  mensaje final y, después, otro día una sola vez, si no han pasado catorce.
+- Las preguntas no tienen tope diario, y el ritmo lo marca la persona. Cada día seguido con
+  preguntas sin contestar dobla la espera, hasta siete días; una respuesta la quita. Se cuentan
+  días y no preguntas, para que dos del mismo trabajo no pesen el doble, y por eso caben dos
+  sin contestar en un mismo día. El agente ve cuántas de las diez últimas respuestas han cambiado
   algo, y si son menos de un tercio se le pide más exigencia. Lo que diga la persona
   (`ritmo`) manda. No se regula por la opinión del agente sobre su pregunta, que siempre le
   parecerá buena, sino por hechos del cuaderno, que es lo único que comparten las sesiones.
@@ -39,7 +46,8 @@ han ensayado estas normas.
 - **Un cupo de previsiones por trabajo o de dudas por sesión** (de dudas lo hubo hasta la
   0.3: dos). Dos mediocres podrían ocuparlo y dejar fuera la
   importante. El freno son las condiciones para apuntar algo.
-- **Preguntar en medio del trabajo.** Interrumpe a la persona.
+- **Preguntar solo al acabar** (hasta la 0.3.1). Una pregunta a mitad no interrumpe si el agente
+  dice qué supone y sigue. Lo que se descarta es detener el trabajo para esperar la respuesta.
 
 ## Consecuencias
 
@@ -48,7 +56,8 @@ palabras con el índice lleno.
 
 ## Evidencia y validación
 
-Las normas funcionan en las pruebas del programa. **Queda por comprobar si mejora el
+Las normas funcionan en las pruebas del programa. Con la 0.3.1, en el primer día de uso real
+no hubo ninguna pregunta; el ensayo de la 0.4 está en `docs/ensayos.md`. **Queda por comprobar si mejora el
 trabajo diario**: es la razón de que esté en pruebas. Se verá con `informe`, por las
 averiguaciones que hayan cambiado algo.
 

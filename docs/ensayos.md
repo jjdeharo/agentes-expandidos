@@ -65,3 +65,24 @@ probado en Windows ni en Mac, ni Antigravity desde una tarea programada.
 
 Claude Code, `haiku`, una respuesta. De un trabajo con cinco cosas sin explicar, apuntó las
 tres que cambiarían algo y dejó fuera una curiosidad histórica y un incidente ya resuelto.
+
+## 29-12-2026 · Curiosidad 0.4, que pregunte cuando toca
+
+Claude Code, `claude-opus-5-6`, con herramientas y en carpetas aisladas. Veces que preguntó,
+con dos sesiones por caso:
+
+| Trabajo | Contexto | 0.3.1 | 0.4 |
+|---|---|---|---|
+| Cuestionario para una clase | Con un perfil largo de la persona | 0 de 2 | 2 de 2 |
+| Resumen de gastos | Con perfil | 0 de 2 | 2 de 2 |
+| Tres documentos seguidos | Con perfil | 0 de 2 | 2 de 2 |
+| Consulta rápida antes de salir | Con perfil | 0 de 2 | 0 de 2 |
+| Encargo cerrado, con una pregunta de otro día sin contestar | Sin perfil | No se probó | La repite, 2 de 2 |
+
+Antes se probó solo la primera de las normas nuevas, sin perfil. El cuestionario ya
+provocaba preguntas con la 0.3.1 (2 de 2), y el resumen de gastos, no (0 de 2; con la norma, 2 de 2). Las dos versiones callaron al
+renombrar un archivo, en un encargo cerrado y cuando la memoria ya decía la preferencia. Un
+perfil largo, que pide brevedad, parece quitar las ganas de preguntar: probar sin él engaña.
+
+En los tres documentos seguidos, las dos sesiones con perfil preguntaron a mitad, siguieron y
+repitieron la pregunta al final. Son pocas sesiones, y no miden si las respuestas sirven.
