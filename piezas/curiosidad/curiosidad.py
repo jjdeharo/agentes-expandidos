@@ -23,7 +23,7 @@ Lo demás:
   informe · ver · pausar · seguir · version · comprobar · conectar · desconectar · crear CARPETA
 
 Necesita Python 3.9 o posterior y nada más. Sale de este ordenador solo esto: la duda que
-se investiga, si no lleva datos personales reconocibles, y una vez por semana una consulta a la
+se investiga, si no lleva datos personales reconocibles, y una vez al día una consulta a la
 web para leer el número de la última versión. «curiosidad.py ORDEN --help» explica cada orden.
 """
 import argparse
@@ -40,7 +40,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.4"
+VERSION = "0.4.1"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()
@@ -611,7 +611,7 @@ def orden_investigar(a):
     conf, ahora, e = configuracion(), datetime.now(), estado()
     if not a.ya and not a.preparar:
         estado(ultima_vuelta=time.time())
-        if conf["avisar_de_versiones"] and time.time() - e.get("version_mirada", 0) > 7 * 86400:
+        if conf["avisar_de_versiones"] and time.time() - e.get("version_mirada", 0) > 86400:
             mirar_version()
         ultima = e.get("ultima_investigacion", "")
         if conf["pausada"] or ahora.hour < conf["hora_desde"] or ultima and (hoy() - date.fromisoformat(ultima)).days < conf["dias_entre_investigaciones"]:
@@ -710,7 +710,7 @@ def mirar_version():
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
     m = re.search(r'"curiosidad": "(\d{1,4}(?:\.\d{1,4}){1,2})"', texto)
-    estado(version_mirada=time.time() - (0 if m else 6 * 86400), **({"version_web": m[1]} if m else {}))
+    estado(version_mirada=time.time(), **({"version_web": m[1]} if m else {}))
     return m[1] if m else None
 
 

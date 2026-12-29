@@ -13,7 +13,7 @@ puedan montar una, dos o las tres.
 - Este repositorio contiene la web común y las dos piezas nuevas. Memoria expandida
   se queda en el suyo, y aquí se enlaza y se descarga desde allí.
 - Cada pieza es **un programa de un solo archivo**, en Python y sin dependencias, con su
-  versión. `version.json` da las dos, y cada programa lee la suya una vez por semana. La
+  versión. `version.json` da las dos, y cada programa lee la suya una vez al día (hasta Curiosidad 0.4 y Oficio 0.1, cada semana: un arreglo tardaba demasiado en anunciarse). La
   ruta y el formato de ese archivo no se cambian.
 - Un solo prompt, que cambia según las casillas, sirve para montar y para actualizar.
 - Curiosidad necesita la memoria, y la web la marca sola. Oficio va dentro de un

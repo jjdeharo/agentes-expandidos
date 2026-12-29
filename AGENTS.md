@@ -30,7 +30,7 @@ particular de nadie: ni rutas, ni nombres, ni citas.
   con 0 aunque fallen (ADR 4).
 - **Una versión nueva** sube `VERSION` en el programa y en su plantilla de configuración, y
   se explica en `contenido/novedades.md`, con lo que haya que hacer. Las piezas instaladas
-  avisan a la persona en el plazo de una semana: no se sube por un cambio que solo afecte a
+  avisan a la persona en un día (en una semana, las anteriores a Curiosidad 0.4.1 y Oficio 0.1.1): no se sube por un cambio que solo afecte a
   la web. Etiqueta: `curiosidad-v0.1`, `oficio-v0.1`.
 - **`version.json`** no cambia de sitio ni de formato: lo leen los programas instalados.
 - Un arreglo en el código que comparten los dos programas se mira también en `memoria.py`.

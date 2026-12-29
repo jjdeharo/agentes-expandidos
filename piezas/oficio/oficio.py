@@ -24,7 +24,7 @@ Lo demás:
   informe · ver [AGENTE] · aviso · version · comprobar · crear PROYECTO
 
 Necesita Python 3.9 o posterior y nada más. No envía nada a ningún sitio: solo «version» y «aviso»
-leen en la web, como mucho una vez por semana, el número de la última versión.
+leen en la web, como mucho una vez al día, el número de la última versión.
 """
 import argparse
 import json
@@ -39,7 +39,7 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-VERSION = "0.1"
+VERSION = "0.1.1"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CONFIG, LECCIONES, ARCHIVO, ESTADO = (AQUI / x for x in ("oficios.json", "lecciones.json", "archivo.jsonl", "estado.json"))
@@ -435,7 +435,7 @@ def nota_pendiente(conf):
 def avisar():
     """Si toca revisar, lo dice, y con Memoria expandida deja la tarea al agente de la próxima sesión."""
     conf, e = configuracion(), estado()
-    if conf["avisar_de_versiones"] and time.time() - e.get("version_mirada", 0) > 7 * 86400:
+    if conf["avisar_de_versiones"] and time.time() - e.get("version_mirada", 0) > 86400:
         mirar_version()
     aviso = []
     if por_revisar(conf)["revisar"]:
@@ -466,7 +466,7 @@ def mirar_version():
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
     m = re.search(r'"oficio": "(\d{1,4}(?:\.\d{1,4}){1,2})"', texto)
-    estado(version_mirada=time.time() - (0 if m else 6 * 86400), **({"version_web": m[1]} if m else {}))
+    estado(version_mirada=time.time(), **({"version_web": m[1]} if m else {}))
     return m[1] if m else None
 
 

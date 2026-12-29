@@ -18,6 +18,6 @@ El agente que investiga no puede leer los archivos del ordenador. Claude Code le
 
 **Oficio expandido** no se conecta a internet para trabajar. Los apuntes de errores pueden contener frases de los textos corregidos, y por ese motivo se excluyen de los archivos que se publican con Git. Las lecciones sí se incluyen, y se escriben sin nombres ni frases copiadas.
 
-Una vez por semana, ambos programas leen en esta web el número de la última versión, sin enviar ningún dato de la persona. Se puede desactivar pidiéndoselo al agente.
+Una vez al día, ambos programas leen en esta web el número de la última versión, sin enviar ningún dato de la persona. Se puede desactivar pidiéndoselo al agente.
 
 En el caso del profesorado, **ningún dato del alumnado** debe llegar a un agente, tampoco a través de estas piezas.

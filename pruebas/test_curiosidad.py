@@ -244,6 +244,15 @@ class Curiosidad(unittest.TestCase):
         self.assertEqual({p.wait() for p in ps}, {0})
         self.assertEqual(len(self.d()["dudas"]), 6)
 
+    def test_mira_la_version_una_vez_al_dia(self):
+        f = self.dir / "configuracion.json"
+        f.write_text(json.dumps({**json.loads(f.read_text(encoding="utf-8")), "avisar_de_versiones": True, "pausada": True}), encoding="utf-8")
+        veces, self.m.mirar_version = [], lambda: veces.append(1)
+        for horas, esperadas in ((23, 0), (25, 1)):
+            self.m.estado(version_mirada=self.m.time.time() - horas * 3600)
+            self.m.orden_investigar(type("A", (), {"ya": False, "preparar": False}))
+            self.assertEqual(len(veces), esperadas)
+
     def test_pausa(self):
         self.c("apuntar", "¿Por qué algunas letras ocupan dos caracteres?")
         self.c("pausar")

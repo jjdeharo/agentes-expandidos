@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import importlib.util
 import json
 import subprocess
 import sys
@@ -55,6 +56,17 @@ class Oficio(unittest.TestCase):
         l = json.loads(f.read_text(encoding="utf-8"))
         l[-1]["desde"] = (date.today() - timedelta(days=dias)).isoformat()
         f.write_text(json.dumps(l), encoding="utf-8")
+
+    def test_mira_la_version_una_vez_al_dia(self):
+        self.config(avisar_de_versiones=True)
+        s = importlib.util.spec_from_file_location("oficio", self.dir / "oficio.py")
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        veces, m.mirar_version = [], lambda: veces.append(1)
+        for horas, esperadas in ((23, 0), (25, 1)):
+            m.estado(version_mirada=m.time.time() - horas * 3600)
+            m.avisar()
+            self.assertEqual(len(veces), esperadas)
 
     def test_del_fallo_a_la_leccion(self):
         r = "Hecho.\n\n- CORRIGE · redactor · Frase larga · tenía 45 palabras sin punto\n`APUNTE · fuente cerrada · la página no se abre`\nCORRIGE · intruso · x · esto no vale para nadie"

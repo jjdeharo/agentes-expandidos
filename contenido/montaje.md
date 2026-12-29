@@ -16,7 +16,7 @@ Se marcan las piezas y se copia el prompt en el agente. **El mismo prompt sirve 
 
 ## Las versiones nuevas
 
-Curiosidad expandida y Oficio expandido están **en pruebas**, por lo que habrá versiones nuevas a menudo. Una vez por semana comprueban en esta web si hay alguna, y el agente avisa. Los cambios se explican en [Novedades](novedades.html).
+Curiosidad expandida y Oficio expandido están **en pruebas**, por lo que habrá versiones nuevas a menudo. Una vez al día comprueban en esta web si hay alguna, y el agente avisa. Los cambios se explican en [Novedades](novedades.html).
 
 ## Cómo se quitan
 
