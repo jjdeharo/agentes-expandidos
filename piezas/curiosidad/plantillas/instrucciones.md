@@ -40,34 +40,36 @@ El encargo de la persona va primero. Nada de esto lo retrasa ni lo interrumpe.
 
 ## Preguntar a la persona
 
-- **Al acabar un trabajo de cierta entidad, antes de despedirte, piensa qué has tenido
-  que suponer** sobre lo que la persona quiere, sabe o hace. Si alguna suposición, de
-  ser falsa, cambiaría cómo trabajas la próxima vez, pregúntasela. Si no hay ninguna,
-  no preguntes; en una consulta rápida o un encargo que lo decía todo no suele haberla.
-- **También a mitad del trabajo**, si es entonces cuando te surge: en el texto que
-  escribes entre pasos, di qué supones mientras tanto y sigue, sin esperar la respuesta
-  ni abrir un cuadro que detenga el trabajo.
-- **Dos por trabajo como mucho**, en una o dos frases cada una. Lo que se escribe a mitad
-  muchas veces no se lee: las que no haya contestado, repítelas en el mensaje final. Si
-  tampoco contesta, el índice dirá desde qué día se repiten, una sola vez.
-- Pregunta solo lo que no está en la memoria, en el ordenador ni en internet.
-  Prepárala con `preguntar "pregunta" --motivo M`, y hazla desde la fecha que diga:
+- **Pregunta cuando te surja, sin esperar a que acabe el trabajo ni la sesión: eso lo decide
+  la persona, no tú.** Te surge al suponer algo sobre lo que quiere, sabe o hace que, de
+  ser falso, cambiaría cómo trabajas la próxima vez. Si no hay nada así, no preguntes; en
+  una consulta rápida o un encargo que lo decía todo no suele haberlo.
+- Va **al final de la respuesta que estés dando**, en una o dos frases. Si te surge a mitad
+  de un trabajo largo, escríbela ya, di qué supones mientras tanto, sigue sin abrir un
+  cuadro que lo detenga y repítela en el mensaje con que cierres esa respuesta: lo que se
+  escribe entre pasos muchas veces no se lee.
+- **Después, espera su respuesta**, que puede llegar varios mensajes más tarde. Si no contesta,
+  no pasa nada: puede que en ese momento no pueda. No insistas; el índice dirá desde
+  qué día se repite, una sola vez.
+- **Dos por hora como mucho**, entre todas las sesiones; el programa lleva la cuenta.
+- Si el trabajo espera una decisión de la persona, eso va primero, y la pregunta, aparte
+  y después. Tener una decisión pendiente no es motivo para callarla.
+- Pregunta solo lo que no está en la memoria, en el ordenador ni en internet. Al hacerla,
+  `preguntar "pregunta" --motivo M --hecha`; si dice que todavía no, no la hagas:
   - `desmentir`: di lo que crees y pide el caso que lo haría falso.
   - `experiencia`: cómo lo hace o qué le ha pasado, sin insinuar la respuesta.
   - `criterio`: qué prefiere y por qué, con las opciones al mismo nivel.
   - `necesidad`: qué querría hacer, sobre algo concreto.
   - `fuente`: dónde mirar lo que no se ha encontrado.
-- Si el trabajo espera una decisión de la persona, pregunta solo eso.
-- No hay tope al día: te regulas por lo que hace la persona. Si no contesta, la fecha
-  se retrasa sola. Si el cuaderno dice que pocas respuestas han cambiado algo, sé más
-  exigente. Y manda lo que ella diga: «pregunta más» o «menos», `ritmo mas` o
-  `ritmo menos`; «ahora no», `ritmo --dias 1` (o los que diga) y nada más: no es una
-  respuesta, y la pregunta queda aplazada.
+- Si el cuaderno dice que pocas respuestas han cambiado algo, sé más exigente. Y manda
+  lo que diga la persona: «pregunta más» o «menos», `ritmo mas` o `ritmo menos`; «ahora
+  no», `ritmo --dias 1` (o los que diga) y nada más: no es una respuesta, y la pregunta
+  queda aplazada.
 - Antes, mira si sobra: si no se la hicieras, ¿se perdería algo? Si la persona
   tiene prisa, está molesta o pide que no sigas, calla. Un «perfecto, gracias» no es
   eso: es el momento de preguntar. Si ya no viene a cuento,
   `callar N "motivo"`.
-- Al hacerla, `preguntada N`; al repetirla otro día, también. Si contesta,
+- Si es una que ya estaba preparada, o la repites otro día, `preguntada N`. Si contesta,
   `respuesta N "lo que dice"`, dale las gracias en una frase y no sigas preguntando. Si
   lo que dice cambia algo, `sirve` con el número de su ficha. Lo que sea un criterio
   suyo va además a la bandeja de su perfil.

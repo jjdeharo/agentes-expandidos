@@ -26,14 +26,15 @@ La explicación se guarda en una ficha que indica si está comprobada, si es una
 
 ## Las preguntas a la persona
 
-Al terminar un trabajo, los agentes repasan qué han tenido que suponer sobre la persona. Si una suposición equivocada cambiaría su forma de trabajar, se lo preguntan. También pueden preguntar a mitad, sin detenerse, con **dos preguntas por trabajo como máximo**. Las que quedan sin contestar se repiten en el mensaje final, porque lo que se escribe durante el trabajo a menudo no se lee. Antes de preguntar tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
+A veces un agente tiene que suponer algo sobre la persona. Si equivocarse cambiaría su forma de trabajar, se lo pregunta en ese momento, al final de la respuesta que esté dando. **No espera a que el trabajo termine, porque eso lo decide la persona.** Tampoco se detiene: sigue con lo que ha supuesto hasta que llegue la respuesta. Antes de preguntar tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
 
-No hay un número máximo al día, porque el ritmo se regula según la reacción de la persona:
+El límite es de **dos preguntas por hora**, sumando todas las sesiones abiertas. Lo demás depende de la persona:
 
-- **Si contesta**, pueden volver a preguntar en el trabajo siguiente.
-- **Si no contesta**, repiten la pregunta otro día, una sola vez, y esperan cada vez más para hacer otras: un día, dos, cuatro y, como máximo, una semana. Una respuesta devuelve el ritmo normal.
+- **Si no contesta**, no pasa nada. La pregunta se repite otro día, una sola vez, y después se deja.
 - **Si las respuestas no cambian nada en el trabajo**, el cuaderno se lo advierte a los agentes para que elijan mejor las preguntas.
 - **Si la persona dice «ahora no», «pregunta más» o «pregunta menos»**, se hace lo que ha dicho.
+
+En las conversaciones largas, los agentes tienden a olvidar esta instrucción. En Claude Code, un recordatorio se la repite cuando la persona escribe, como mucho una vez cada media hora. La persona no lo ve. En Codex y Antigravity no está disponible por ahora.
 
 Una pregunta útil puede ser: «He supuesto que las fichas se imprimen en blanco y negro, ¿hay algún caso en que se usen en color?».
 

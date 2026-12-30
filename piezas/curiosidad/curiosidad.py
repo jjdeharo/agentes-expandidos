@@ -13,12 +13,13 @@ En la sesión, lo usan los agentes:
   sirve N "QUÉ HA CAMBIADO" una ficha o una previsión ha cambiado algo de lo que se hace
   cerrar N "MOTIVO"         una duda que ya no importa
 Preguntas a la persona:
-  preguntar "PREGUNTA"      prepara una (--motivo, --duda N)
+  preguntar "PREGUNTA"      prepara una (--motivo, --duda N; --hecha si se le hace ahora mismo)
   preguntada N              se le acaba de hacer, o de repetir otro día
   respuesta N "TEXTO"       lo que ha contestado (--pista: solo dice dónde mirar)
   callar N "MOTIVO"         no merece la pena hacérsela
   ritmo mas|normal|menos    lo que pida la persona (--dias N: ninguna pregunta hasta entonces)
 Lo demás:
+  recordar                  recuerda al agente que mire si tiene algo que preguntar (lo lanza Claude Code con cada mensaje)
   investigar                investiga una duda en internet, si hoy toca (lo lanza la tarea programada)
   informe · ver · pausar · seguir · version · comprobar · conectar · desconectar · crear CARPETA
 
@@ -40,7 +41,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.4.1"
+VERSION = "0.5"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()
@@ -70,7 +71,14 @@ CADUCA, INTENTOS, BASTAN = 60, 2, 2       # días que espera una duda; veces que
 REVISAR = {"comprobado": 120, "experiencia": 240, "suposicion": 45}      # días hasta volver a mirar una ficha
 LARGO = {"duda": 300, "titulo": 200, "texto": 1400}                      # caracteres
 REPETIR = 14                              # días en que todavía viene a cuento repetir una pregunta sin contestar
-ESPERA_MAXIMA = 7                         # días sin preguntar, por muchas preguntas que se queden sin contestar
+POR_HORA = 2                              # preguntas en una hora, entre todas las sesiones
+RECORDAR = 30 * 60                        # segundos entre dos recordatorios en una misma sesión
+RECORDATORIO = (
+    "Curiosidad: además de atender este mensaje, mira qué has tenido que suponer en esta sesión sobre lo que la persona quiere, sabe o hace. "
+    "Si equivocarte en algo cambiaría cómo trabajas la próxima vez y no lo puedes averiguar de otra forma, pregúntaselo ahora, en esta respuesta: "
+    "no esperes a que acabe el trabajo, porque eso lo decide ella. Va al final, separada de las decisiones del encargo, y se anota con "
+    f"«\"{sys.executable}\" \"{AQUI / 'curiosidad.py'}\" preguntar \"PREGUNTA\" --motivo MOTIVO --hecha». "
+    "Si no hay nada así, o la persona tiene prisa o está molesta, no preguntes ni menciones este aviso.")
 MOTIVOS = ("desmentir", "experiencia", "criterio", "necesidad", "fuente")
 VACIAS = set("a al algo con como cual cuando de del desde donde el ella en entre es esta este esto ha hay la las le lo los mas me mi muy no o para"
              " pero por porque que se si sin sobre son su sus tan te the un una uno unas unos y ya and for of to is in".split())
@@ -302,27 +310,36 @@ class Cuaderno:
 
     # --- preguntas
     def desde_cuando(self):
-        """El primer día en que se puede hacer otra pregunta. No hay tope: lo regula la persona al contestar o no.
-        Cada día seguido con preguntas sin contestar dobla la espera (1, 2, 4 días…), y una respuesta la quita.
-        En un mismo día caben dos sin contestar: a mitad de un trabajo, puede que no las haya visto."""
-        ritmo, dia = self.conf["ritmo"], max(hoy().isoformat(), self.conf["sin_preguntas_hasta"])
-        hechas = sorted((x for x in self.d["preguntas"] if x.get("hecha")), key=lambda x: x["hecha"])      # sorted respeta el orden de las del mismo día
-        if hechas and ritmo != "mas":
-            calladas = hechas[len(hechas) - next((i for i, x in enumerate(reversed(hechas)) if x["estado"] != "hecha"), len(hechas)):]
-            dias = {f for x in calladas for f in x.get("dias", [x["hecha"]])}
-            espera = 2 ** min(len(dias) - 1, 9) if dias else 0
-            if ritmo == "menos":
-                espera = max(2, espera * 2)
-            elif sum(x["hecha"] == hoy().isoformat() for x in calladas) == 1:
-                espera = 0
-            dia = max(dia, (date.fromisoformat(hechas[-1]["hecha"]) + timedelta(days=min(espera, ESPERA_MAXIMA))).isoformat())
+        """El primer día en que se puede hacer otra pregunta. Que la persona no conteste no lo retrasa: puede que
+        en ese momento no pueda. Solo lo retrasa lo que ella diga («ahora no», «pregunta menos»)."""
+        dia = max(hoy().isoformat(), self.conf["sin_preguntas_hasta"])
+        hechas = [x["hecha"] for x in self.d["preguntas"] if x.get("hecha")]
+        if hechas and self.conf["ritmo"] == "menos":
+            dia = max(dia, (date.fromisoformat(max(hechas)) + timedelta(days=2)).isoformat())
         return date.fromisoformat(dia)
+
+    def minutos(self):
+        """Los que faltan para que quepa otra pregunta en esta hora, contando las de todas las sesiones."""
+        ahora = time.time()
+        l = sorted(x["momento"] for x in self.d["preguntas"] if ahora - 3600 < x.get("momento", 0) <= ahora)
+        if self.conf["ritmo"] == "mas" or len(l) < POR_HORA:
+            return 0
+        return int((l[-POR_HORA] + 3600 - ahora) // 60) + 1
+
+    def cuando(self):
+        desde, m = self.desde_cuando(), self.minutos()
+        return f"desde el {desde.isoformat()}" if desde > hoy() else f"dentro de {m} minutos" if m else ""
 
     def repetir_desde(self, x):
         """Una pregunta sin contestar se repite otro día una sola vez. Después se deja, y también si ya es vieja."""
         if x["estado"] != "hecha" or len(x.get("dias", [1])) > 1 or x["hecha"] < (hoy() - timedelta(days=REPETIR)).isoformat():
             return None
         return max(self.desde_cuando(), date.fromisoformat(x["hecha"]) + timedelta(days=1))
+
+    def hecha(self, x):
+        dia = hoy().isoformat()
+        x.update(estado="hecha", dias=[*x.get("dias", [x["hecha"]] if x.get("hecha") else []), dia], hecha=dia, momento=int(time.time()))
+        self.anota("preguntada", x["id"])
 
     def provecho(self):
         """Cuántas de las últimas respuestas han cambiado algo: lo que tiene que mirar un agente antes de preguntar."""
@@ -478,8 +495,11 @@ def orden_preguntar(a):
             c.uno("dudas", a.duda)
         x = {"id": c.numero(), "fecha": hoy().isoformat(), "pregunta": p, "motivo": a.motivo, "duda": a.duda, "estado": "espera"}
         c.d["preguntas"].append(x)
-        desde, provecho = c.desde_cuando(), c.provecho()
-    print(f"Pregunta {x['id']}, preparada. Se puede hacer desde el {desde.isoformat()}. {provecho}".strip())
+        cuando, provecho = c.cuando(), c.provecho()
+        if a.hecha and not cuando:
+            c.hecha(x)
+    print(f"Pregunta {x['id']}, " + (f"preparada, pero no se la hagas todavía: {cuando}." if cuando else "anotada como hecha: escríbela en tu respuesta." if a.hecha
+          else "preparada. Se puede hacer ya.") + f" {provecho}".rstrip())
 
 
 def orden_preguntada(a):
@@ -488,13 +508,11 @@ def orden_preguntada(a):
         if x["estado"] == "hecha" and x["hecha"] == hoy().isoformat():
             print("Ya estaba anotado hoy.")                  # la repite en el mensaje final: es la misma vez
             return
-        desde = c.repetir_desde(x) if x["estado"] == "hecha" else c.desde_cuando()
-        if desde is None:
+        if x["estado"] == "hecha" and c.repetir_desde(x) is None:
             sys.exit("Esa ya se repitió, o es vieja: déjala.")
-        if desde > hoy():
-            sys.exit(f"Todavía no: desde el {desde.isoformat()}.")
-        x.update(estado="hecha", dias=[*x.get("dias", [x["hecha"]] if x.get("hecha") else []), hoy().isoformat()], hecha=hoy().isoformat())
-        c.anota("preguntada", a.id)
+        if c.cuando():
+            sys.exit(f"Todavía no: {c.cuando()}.")
+        c.hecha(x)
     print("Anotado.")
 
 
@@ -535,10 +553,29 @@ def orden_ritmo(a):
                 x["dias"] = x.get("dias", [x["hecha"]])[:-1]
                 x["estado"] = "espera"                       # «ahora no» aplaza la pregunta: ni es una respuesta ni se pierde
                 del x["hecha"]
+                x.pop("momento", None)
         print(f"Ritmo de las preguntas: {c.conf['ritmo']}. La siguiente, desde el {c.desde_cuando().isoformat()}.")
 
 
 # ----------------------------------------------------------------- investigación
+def orden_recordar(a):
+    """Lo lanza Claude Code con cada mensaje de la persona. En una sesión larga, lo leído al abrirla pesa poco, y el agente
+    no sabe cuándo se acaba. Nunca falla ni para el mensaje: si algo va mal, no recuerda nada."""
+    try:
+        sesion, ahora, ruta = str(json.load(sys.stdin)["session_id"]), int(time.time()), DATOS / "recordatorios.json"
+        antes = {k: v for k, v in leer(ruta, {}).items() if ahora - v < 7 * 86400}
+        if ahora - antes.get(sesion, 0) < RECORDAR:
+            return
+        escribir(ruta, a_json({**antes, sesion: ahora}))
+        c = Cuaderno()
+        c.conf, c.d = configuracion(), {"preguntas": [], **leer(CUADERNO, {})}       # solo mira: sin cerrojo y sin guardar
+        if sesion not in antes or c.conf["pausada"] or c.cuando():                    # el primer mensaje solo pone el reloj en marcha
+            return
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": RECORDATORIO}}))
+    except Exception:
+        pass
+
+
 def orden_claude(conf):
     programa = conf["programa_claude"] or shutil.which("claude")
     if not programa or not shutil.which(programa):
@@ -841,11 +878,12 @@ def main():
     orden("buscar", orden_buscar, ("palabras", {"nargs": "+"}), ("-n", {"type": int, "default": 5}))
     orden("sirve", orden_sirve, ("id", num), ("que", texto))
     orden("cerrar", orden_cerrar, ("id", num), ("motivo", texto))
-    orden("preguntar", orden_preguntar, ("pregunta", texto), ("--motivo", {"choices": MOTIVOS, "default": "experiencia"}), ("--duda", num))
+    orden("preguntar", orden_preguntar, ("pregunta", texto), ("--motivo", {"choices": MOTIVOS, "default": "experiencia"}), ("--duda", num), ("--hecha", {"action": "store_true"}))
     orden("preguntada", orden_preguntada, ("id", num))
     orden("respuesta", orden_respuesta, ("id", num), ("texto", texto), ("--pista", {"action": "store_true"}))
     orden("callar", orden_callar, ("id", num), ("motivo", texto))
     orden("ritmo", orden_ritmo, ("ritmo", {"nargs": "?", "choices": ("mas", "normal", "menos")}), ("--dias", {"type": int, "choices": range(1, 366), "metavar": "N"}))
+    orden("recordar", orden_recordar)
     orden("investigar", orden_investigar, ("--ya", {"action": "store_true"}), ("--preparar", {"action": "store_true"}))
     orden("informe", orden_informe, ("--dias", {"type": int, "default": 28}))
     orden("ver", orden_ver)

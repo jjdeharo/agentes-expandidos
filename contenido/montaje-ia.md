@@ -64,7 +64,17 @@ adapta sus instrucciones donde nombran el perfil y la bandeja.
    - `dias_entre_investigaciones`: 2. Si su suscripción es la más básica, 4.
 3. Conecta los agentes: `PYTHON CURIOSIDAD/curiosidad.py conectar`. Añade un bloque
    marcado a sus instrucciones generales, con copia de lo anterior.
-4. Programa la tarea, aunque no haya Claude Code, porque también mira si hay una
+4. Con Claude Code, añade el recordatorio a `~/.claude/settings.json`, con copia de lo
+   anterior y sin quitar otros avisos que haya en `UserPromptSubmit`:
+
+       "hooks": {"UserPromptSubmit": [{"hooks": [
+         {"type": "command", "command": "\"PYTHON\" \"CURIOSIDAD/curiosidad.py\" recordar", "timeout": 10}
+       ]}]}
+
+   En Windows, escribe las rutas con `/`. Se ejecuta con cada mensaje de la persona y,
+   como mucho una vez cada media hora, recuerda al agente que mire si tiene algo que preguntar.
+   Comprueba que el archivo sigue siendo un JSON válido.
+5. Programa la tarea, aunque no haya Claude Code, porque también mira si hay una
    versión nueva. Se lanza cada media hora y el programa decide si toca.
 
    **Linux**, en el crontab, sin quitar lo que haya:
@@ -92,11 +102,11 @@ adapta sus instrucciones donde nombran el perfil y la bandeja.
        $ajustes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
        Register-ScheduledTask -TaskName "Curiosidad expandida" -Action $accion -Trigger $cada -Settings $ajustes
 
-5. Apunta una duda de verdad, general y sin datos de nadie, que haya salido al
+6. Apunta una duda de verdad, general y sin datos de nadie, que haya salido al
    montarla o en las últimas conversaciones. Mira qué se enviaría con
    `investigar --preparar` e investígala con `investigar --ya`. Puede tardar unos
    minutos. Si falla, el motivo está en `CURIOSIDAD/datos/registro.log`.
-6. `PYTHON CURIOSIDAD/curiosidad.py comprobar`, y arregla lo que salga como «FALTA».
+7. `PYTHON CURIOSIDAD/curiosidad.py comprobar`, y arregla lo que salga como «FALTA».
 
 ### Actualizar
 
@@ -111,8 +121,8 @@ adapta sus instrucciones donde nombran el perfil y la bandeja.
 
 ### Quitar
 
-`curiosidad.py desconectar`, quitar la tarea programada y, si la persona lo confirma,
-borrar `CURIOSIDAD`.
+`curiosidad.py desconectar`, quitar la tarea programada y el recordatorio de
+`settings.json` y, si la persona lo confirma, borrar `CURIOSIDAD`.
 
 ## 4. Oficio expandido
 
@@ -208,6 +218,6 @@ Deshacer los cambios del punto 4 y del 5 y, si la persona lo confirma, borrar
 ## 5. Contárselo a la persona
 
 En pocas líneas: qué has montado y dónde, en qué versión, y que Curiosidad y Oficio
-están en pruebas. Qué notará (alguna pregunta durante un trabajo o al acabarlo; un resumen de las
+están en pruebas. Qué notará (alguna pregunta al final de una respuesta; un resumen de las
 lecciones nuevas), qué sale del ordenador, cómo se pone en pausa y cómo se quita. Lo
 que no hayas podido comprobar, dilo. Borra las carpetas de los paquetes.

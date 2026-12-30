@@ -148,34 +148,31 @@ class Curiosidad(unittest.TestCase):
         self.c("preguntar", "¿Imprimes en color?")
         self.c("preguntada", "1")
         self.assertIn("Ya estaba", self.c("preguntada", "1"))            # repetirla en el mensaje final no cuenta otra vez
-        self.c("preguntada", "2")                                        # caben dos sin contestar el mismo día
-        self.assertIn(f"a partir del {date.today() + timedelta(1)}", self.indice())
-        self.c("preguntada", "3", bien=False)
+        self.c("preguntada", "2")                                        # caben dos en una hora
+        self.assertIn("dentro de", self.c("preguntada", "3", bien=False))
+        self.assertIn("todavía", self.c("preguntar", "¿Usas pizarra digital?", "--hecha"))
+        self.assertEqual(self.d()["preguntas"][-1]["estado"], "espera")
         self.c("respuesta", "1", "En un disco")
-        self.assertIn(f"a partir del {date.today()}", self.indice())     # contestada: caben más el mismo día
         self.assertEqual(self.d()["fichas"][0]["seguridad"], "experiencia")
         with self.m.Cuaderno() as c:
             for x in c.d["preguntas"]:
-                x.update(estado="hecha", hecha=date.today().isoformat())
-            self.assertEqual(c.desde_cuando(), date.today() + timedelta(1))      # varias del mismo día cuentan como un día
-            c.d["preguntas"][-1]["estado"] = "contestada"
-            self.assertEqual(c.desde_cuando(), date.today())
+                if "momento" in x:
+                    x["momento"] -= 3601
+        self.c("preguntada", "3")                                        # pasada la hora, aunque la 2 siga sin contestar
+        self.assertIn("anotada como hecha", self.c("preguntar", "¿Tienes impresora 3D?", "--hecha"))
+        self.assertEqual(self.d()["preguntas"][-1]["estado"], "hecha")
 
-    def test_las_preguntas_se_regulan_solas(self):
-        def espera(*estados):
-            # La última, hoy, y con otra del mismo día: así no queda sitio para la segunda.
-            dias = [(date.today() - timedelta(len(estados) - 1 - i)).isoformat() for i in range(len(estados))]
-            l = list(zip(estados, dias)) + list(zip(estados[-1:], dias[-1:]))
-            c.d["preguntas"] = [{"id": i, "estado": e, "hecha": f} for i, (e, f) in enumerate(l)]
-            return (c.desde_cuando() - date.today()).days
+    def test_el_silencio_no_retrasa_y_la_persona_manda(self):
         with self.m.Cuaderno() as c:
-            self.assertEqual([espera(*["hecha"] * n) for n in range(6)], [0, 1, 2, 4, 7, 7])
-            self.assertEqual(espera(*["contestada"] * 9), 0)                     # sin tope al día
-            self.assertEqual(espera("hecha", "hecha", "contestada", "hecha"), 1)  # contestar quita la espera
+            c.d["preguntas"] = [{"id": i, "estado": "hecha", "hecha": (date.today() - timedelta(i)).isoformat()} for i in range(5)]
+            self.assertEqual(c.desde_cuando(), date.today())
             c.conf["ritmo"] = "menos"
-            self.assertEqual((espera("contestada"), espera("hecha", "hecha")), (2, 4))
+            self.assertEqual(c.desde_cuando(), date.today() + timedelta(2))
+            c.d["preguntas"] = [{"id": i, "estado": "hecha", "hecha": date.today().isoformat(), "momento": self.m.time.time()} for i in range(5)]
+            c.conf["ritmo"] = "normal"
+            self.assertIn(c.minutos(), (60, 61))
             c.conf["ritmo"] = "mas"
-            self.assertEqual(espera("hecha", "hecha"), 0)
+            self.assertEqual(c.cuando(), "")
             c.d["preguntas"] = []
         self.c("preguntar", "¿Cómo guardas las copias?")
         self.c("ritmo", "--dias", "3")
@@ -185,10 +182,35 @@ class Curiosidad(unittest.TestCase):
         self.c("preguntada", "1")
         self.c("ritmo", "--dias", "2")                                           # «ahora no» a la pregunta: vuelve a esperar
         self.assertEqual(self.d()["preguntas"][0]["estado"], "espera")
+        self.assertNotIn("momento", self.d()["preguntas"][0])
         self.assertIn(f"a partir del {date.today() + timedelta(2)}", self.indice())
         self.c("ritmo", "mas")                                                   # lo último que dice la persona manda
         self.assertIn(f"a partir del {date.today()}", self.indice())
         self.c("ritmo", "--dias", "0", bien=False)
+
+    def test_recordar(self):
+        def recuerda(entrada='{"session_id": "a"}'):
+            p = subprocess.run([sys.executable, str(self.dir / "curiosidad.py"), "recordar"], input=entrada, capture_output=True, text=True, encoding="utf-8", env=self.env)
+            self.assertEqual((p.returncode, p.stderr), (0, ""))
+            return p.stdout
+        def pasa_media_hora():
+            r = self.dir / "datos/recordatorios.json"
+            r.write_text(json.dumps({k: v - 1801 for k, v in json.loads(r.read_text(encoding="utf-8")).items()}), encoding="utf-8")
+        self.assertEqual(recuerda(), "")                                 # el primero solo pone el reloj en marcha
+        self.assertEqual(recuerda(), "")
+        pasa_media_hora()
+        self.assertEqual(recuerda('{"session_id": "b"}'), "")            # cada sesión tiene su reloj
+        self.assertIn("preguntar", json.loads(recuerda())["hookSpecificOutput"]["additionalContext"])
+        self.assertEqual(recuerda(), "")
+        for mala in ("", "[]", "{}", "no es json"):
+            self.assertEqual(recuerda(mala), "")
+        self.c("ritmo", "--dias", "1")
+        pasa_media_hora()
+        self.assertEqual(recuerda(), "")                                 # ha dicho «ahora no»
+        self.c("ritmo", "normal")
+        self.c("pausar")
+        pasa_media_hora()
+        self.assertEqual(recuerda(), "")
 
     def test_repite_una_vez_lo_que_no_se_contesta(self):
         def en(dias):                                                            # como si hubieran pasado esos días
@@ -222,6 +244,8 @@ class Curiosidad(unittest.TestCase):
             self.assertEqual("Son pocas" in self.indice(), i == 3)
             self.c("preguntada", str(n))
             self.c("respuesta", str(n), f"Trata de {p}")
+            with self.m.Cuaderno() as c:
+                c.d["preguntas"][-1].pop("momento")                      # como si hubiera pasado una hora
         ficha = self.d()["preguntas"][0]["ficha"]
         self.c("sirve", str(ficha), "Ahora lo hago así")
         self.c("sirve", str(self.d()["preguntas"][1]["ficha"]), "También")

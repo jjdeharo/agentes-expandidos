@@ -86,3 +86,18 @@ perfil largo, que pide brevedad, parece quitar las ganas de preguntar: probar si
 
 En los tres documentos seguidos, las dos sesiones con perfil preguntaron a mitad, siguieron y
 repitieron la pregunta al final. Son pocas sesiones, y no miden si las respuestas sirven.
+
+## 30-12-2026 · Curiosidad 0.5, preguntar sin un final a la vista
+
+Claude Code, `claude-opus-5-6`, con herramientas, en carpetas aisladas y con un perfil largo.
+Cuatro encargos seguidos en una misma conversación, sin decir nunca que se acababa. Entre uno y
+otro se adelantó el reloj media hora, para que saltase el recordatorio.
+
+| Contexto | Conversaciones que preguntaron | Cuándo |
+|---|---|---|
+| Solo las instrucciones nuevas | 1 de 2 | En el primer encargo |
+| Con `recordar` | 2 de 2 | En el segundo, con el primer recordatorio |
+
+Todas las preguntas fueron al final de la respuesta, quedaron anotadas y no se repitieron en los
+encargos siguientes. Ninguna conversación hizo más de una. No se probó qué pasa al contestar,
+ni la 0.4.1 en estas condiciones. Son pocas conversaciones: el uso real dirá si basta.
