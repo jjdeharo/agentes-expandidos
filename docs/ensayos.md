@@ -101,3 +101,15 @@ otro se adelantó el reloj media hora, para que saltase el recordatorio.
 Todas las preguntas fueron al final de la respuesta, quedaron anotadas y no se repitieron en los
 encargos siguientes. Ninguna conversación hizo más de una. No se probó qué pasa al contestar,
 ni la 0.4.1 en estas condiciones. Son pocas conversaciones: el uso real dirá si basta.
+
+## 30-12-2026 · Curiosidad 0.5.1, repetir en la misma sesión
+
+Claude Code, `claude-opus-5-6`, con el recordatorio y un perfil largo. Tres conversaciones de cuatro
+mensajes; antes de cada uno se adelantó el reloj media hora, y el último contestaba a la pregunta.
+
+- Dos anotaron su pregunta en el segundo mensaje, la repitieron una vez en el tercero, en una frase,
+  y guardaron la respuesta en el cuaderno al recibirla.
+- La otra la hizo ya en el primer mensaje, sin anotarla, y por eso no la repitió. Guardó la respuesta
+  igualmente. Es el límite del sistema: solo se repite lo que se ha anotado.
+
+El perfil llevaba rutas al original y los agentes apuntaron allí la respuesta inventada. Se quitó.

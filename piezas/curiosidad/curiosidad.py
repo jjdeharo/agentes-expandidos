@@ -41,7 +41,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-VERSION = "0.5"
+VERSION = "0.5.1"
 WEB = "https://jjdeharo.github.io/agentes-expandidos/"
 AQUI = Path(__file__).resolve().parent
 CASA = Path.home()
@@ -73,11 +73,19 @@ LARGO = {"duda": 300, "titulo": 200, "texto": 1400}                      # carac
 REPETIR = 14                              # días en que todavía viene a cuento repetir una pregunta sin contestar
 POR_HORA = 2                              # preguntas en una hora, entre todas las sesiones
 RECORDAR = 30 * 60                        # segundos entre dos recordatorios en una misma sesión
+REPOSO = 10 * 60                          # segundos que se deja a la persona para contestar antes de repetírsela
+SESION = os.environ.get("CLAUDE_CODE_SESSION_ID", "")      # la pone Claude Code; sin ella, no se sabe de qué sesión es una pregunta
+ORDEN = f"\"{sys.executable}\" \"{AQUI / 'curiosidad.py'}\""
+SIN_CONTESTAR = (
+    "Curiosidad: en esta sesión le has hecho a la persona estas preguntas y no consta que las haya contestado: {}. "
+    "Si ya lo ha hecho, en este mensaje o antes, anótalo ahora con «" + ORDEN + " respuesta N \"LO QUE DICE\"». Si no, repítelas al final de esta respuesta, "
+    "en una frase y sin reprochar que no contestó: puede que no las viera. Si ha dicho que las dejes, «" + ORDEN + " callar N \"MOTIVO\"». "
+    "Si tiene prisa o está molesta, no digas nada.")
 RECORDATORIO = (
     "Curiosidad: además de atender este mensaje, mira qué has tenido que suponer en esta sesión sobre lo que la persona quiere, sabe o hace. "
     "Si equivocarte en algo cambiaría cómo trabajas la próxima vez y no lo puedes averiguar de otra forma, pregúntaselo ahora, en esta respuesta: "
     "no esperes a que acabe el trabajo, porque eso lo decide ella. Va al final, separada de las decisiones del encargo, y se anota con "
-    f"«\"{sys.executable}\" \"{AQUI / 'curiosidad.py'}\" preguntar \"PREGUNTA\" --motivo MOTIVO --hecha». "
+    f"«{ORDEN} preguntar \"PREGUNTA\" --motivo MOTIVO --hecha». "
     "Si no hay nada así, o la persona tiene prisa o está molesta, no preguntes ni menciones este aviso.")
 MOTIVOS = ("desmentir", "experiencia", "criterio", "necesidad", "fuente")
 VACIAS = set("a al algo con como cual cuando de del desde donde el ella en entre es esta este esto ha hay la las le lo los mas me mi muy no o para"
@@ -338,7 +346,7 @@ class Cuaderno:
 
     def hecha(self, x):
         dia = hoy().isoformat()
-        x.update(estado="hecha", dias=[*x.get("dias", [x["hecha"]] if x.get("hecha") else []), dia], hecha=dia, momento=int(time.time()))
+        x.update(estado="hecha", dias=[*x.get("dias", [x["hecha"]] if x.get("hecha") else []), dia], hecha=dia, momento=int(time.time()), sesion=SESION)
         self.anota("preguntada", x["id"])
 
     def provecho(self):
@@ -569,9 +577,13 @@ def orden_recordar(a):
         escribir(ruta, a_json({**antes, sesion: ahora}))
         c = Cuaderno()
         c.conf, c.d = configuracion(), {"preguntas": [], **leer(CUADERNO, {})}       # solo mira: sin cerrojo y sin guardar
-        if sesion not in antes or c.conf["pausada"] or c.cuando():                    # el primer mensaje solo pone el reloj en marcha
+        if sesion not in antes or c.conf["pausada"] or c.conf["sin_preguntas_hasta"] > hoy().isoformat():      # el primer mensaje solo pone el reloj en marcha
             return
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": RECORDATORIO}}))
+        calla = [f"{x['id']}, «{x['pregunta']}»" for x in c.d["preguntas"]
+                 if x["estado"] == "hecha" and x.get("sesion") == sesion and ahora - x.get("momento", 0) >= REPOSO]
+        textos = ([SIN_CONTESTAR.format("; ".join(calla))] if calla else []) + ([] if c.cuando() else [RECORDATORIO])
+        if textos:
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "\n\n".join(textos)}}))
     except Exception:
         pass
 

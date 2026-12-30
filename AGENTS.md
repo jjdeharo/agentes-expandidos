@@ -14,6 +14,8 @@ particular de nadie: ni rutas, ni nombres, ni citas.
 3. Si cambia la web, mirarla en escritorio y móvil, claro y oscuro, también en Firefox.
 4. Si cambia el prompt del investigador, lo que leen los agentes o la hoja, hacer un
    ensayo con un modelo de verdad y apuntarlo en `docs/ensayos.md`.
+   Si lleva un perfil de verdad, es una copia dentro de la carpeta del ensayo y sin rutas al
+   original: el agente las sigue y escribe allí lo que se ha inventado para la prueba.
 
 ## Reglas
 

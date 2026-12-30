@@ -19,8 +19,10 @@ han ensayado estas normas.
   respuesta en curso. No se ata al final del trabajo ni de la sesión: eso lo decide la persona
   y el agente no lo sabe. No detiene el trabajo, y una decisión pendiente no la sustituye.
 - Lo escrito a mitad de un trabajo muchas veces no se lee, así que se repite en el mensaje que
-  cierra la respuesta y, si no se contesta, otro día una sola vez, si no han pasado catorce.
-- Caben dos preguntas por hora entre todas las sesiones, porque la persona es una sola. No
+  cierra la respuesta. Si no se contesta, se repite en la misma sesión con cada recordatorio, hasta
+  que la persona conteste o diga que se deje, y después, otro día una sola vez, si no han pasado
+  catorce. La sesión se sabe por `CLAUDE_CODE_SESSION_ID`; en otros programas, solo por la instrucción.
+- Caben dos preguntas nuevas por hora, sin máximo al día, entre todas las sesiones, porque la persona es una sola. No
   contestar no retrasa las siguientes: puede que en ese momento no pueda. El ritmo lo cambia
   lo que ella diga (`ritmo`). El agente ve cuántas de las diez últimas respuestas han cambiado
   algo, y si son menos de un tercio se le pide más exigencia.

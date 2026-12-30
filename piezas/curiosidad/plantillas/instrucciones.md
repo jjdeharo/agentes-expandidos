@@ -49,9 +49,12 @@ El encargo de la persona va primero. Nada de esto lo retrasa ni lo interrumpe.
   cuadro que lo detenga y repítela en el mensaje con que cierres esa respuesta: lo que se
   escribe entre pasos muchas veces no se lee.
 - **Después, espera su respuesta**, que puede llegar varios mensajes más tarde. Si no contesta,
-  no pasa nada: puede que en ese momento no pueda. No insistas; el índice dirá desde
-  qué día se repite, una sola vez.
-- **Dos por hora como mucho**, entre todas las sesiones; el programa lleva la cuenta.
+  no pasa nada: puede que en ese momento no pueda. **Repítela en la misma sesión**, cada
+  media hora como mucho, hasta que conteste o diga que la dejes (`callar N "motivo"`); en
+  Claude Code te avisa un recordatorio. Si la sesión se queda ahí, el índice dirá desde qué
+  día se repite en otra, una sola vez.
+- **Dos nuevas por hora como mucho**, entre todas las sesiones, y sin límite al día; el
+  programa lleva la cuenta. Repetir una no cuenta.
 - Si el trabajo espera una decisión de la persona, eso va primero, y la pregunta, aparte
   y después. Tener una decisión pendiente no es motivo para callarla.
 - Pregunta solo lo que no está en la memoria, en el ordenador ni en internet. Al hacerla,

@@ -28,13 +28,13 @@ La explicación se guarda en una ficha que indica si está comprobada, si es una
 
 A veces un agente tiene que suponer algo sobre la persona. Si equivocarse cambiaría su forma de trabajar, se lo pregunta en ese momento, al final de la respuesta que esté dando. **No espera a que el trabajo termine, porque eso lo decide la persona.** Tampoco se detiene: sigue con lo que ha supuesto hasta que llegue la respuesta. Antes de preguntar tienen que comprobar que la respuesta no está ya en la memoria, en el ordenador o en internet.
 
-El límite es de **dos preguntas por hora**, sumando todas las sesiones abiertas. Lo demás depende de la persona:
+El límite es de **dos preguntas nuevas por hora**, sumando todas las sesiones abiertas, y no hay un máximo al día. Lo demás depende de la persona:
 
-- **Si no contesta**, no pasa nada. La pregunta se repite otro día, una sola vez, y después se deja.
+- **Si no contesta**, no pasa nada. El agente repite la pregunta en la misma sesión, como mucho cada media hora, hasta que conteste o diga que la deje. Si la sesión se queda ahí, se repite otro día, una sola vez.
 - **Si las respuestas no cambian nada en el trabajo**, el cuaderno se lo advierte a los agentes para que elijan mejor las preguntas.
 - **Si la persona dice «ahora no», «pregunta más» o «pregunta menos»**, se hace lo que ha dicho.
 
-En las conversaciones largas, los agentes tienden a olvidar esta instrucción. En Claude Code, un recordatorio se la repite cuando la persona escribe, como mucho una vez cada media hora. La persona no lo ve. En Codex y Antigravity no está disponible por ahora.
+En las conversaciones largas, los agentes tienden a olvidar esta instrucción. En Claude Code, un recordatorio se la repite cuando la persona escribe, como mucho una vez cada media hora, y les indica qué preguntas siguen sin contestar. La persona no lo ve. En Codex y Antigravity no está disponible por ahora.
 
 Una pregunta útil puede ser: «He supuesto que las fichas se imprimen en blanco y negro, ¿hay algún caso en que se usen en color?».
 

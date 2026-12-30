@@ -23,7 +23,7 @@ class Curiosidad(unittest.TestCase):
         (self.casa / ".claude").mkdir()
         (self.casa / ".codex").mkdir()
         self.env = {**os.environ, "HOME": str(self.casa), "USERPROFILE": str(self.casa), "PYTHONIOENCODING": "utf-8"}
-        for k in ("CLAUDE_CONFIG_DIR", "CODEX_HOME", "CURIOSIDAD_EXPANDIDA"):
+        for k in ("CLAUDE_CODE_SESSION_ID", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "CURIOSIDAD_EXPANDIDA"):
             self.env.pop(k, None)
         self.lanza(PROGRAMA, "crear", str(self.mem))
         self.dir = self.mem / "curiosidad"
@@ -187,6 +187,27 @@ class Curiosidad(unittest.TestCase):
         self.c("ritmo", "mas")                                                   # lo último que dice la persona manda
         self.assertIn(f"a partir del {date.today()}", self.indice())
         self.c("ritmo", "--dias", "0", bien=False)
+
+    def test_repite_en_la_misma_sesion(self):
+        def recuerda(sesion):
+            r = self.dir / "datos/recordatorios.json"
+            r.write_text(json.dumps({sesion: int(self.m.time.time()) - 1801}), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(self.dir / "curiosidad.py"), "recordar"], input=json.dumps({"session_id": sesion}), capture_output=True, text=True, encoding="utf-8", env=self.env)
+            return json.loads(p.stdout)["hookSpecificOutput"]["additionalContext"] if p.stdout else ""
+        self.env["CLAUDE_CODE_SESSION_ID"] = "a"
+        self.c("preguntar", "¿Cómo guardas las copias?", "--hecha")
+        self.c("preguntar", "¿Imprimes en color?", "--hecha")
+        self.assertEqual(recuerda("a"), "")                              # acaba de hacerlas, y ya no caben más en esta hora
+        with self.m.Cuaderno() as c:
+            for x in c.d["preguntas"]:
+                x["momento"] -= 700
+        self.assertIn("1, «¿Cómo guardas las copias?»; 2, «¿Imprimes", recuerda("a"))
+        self.assertNotIn("preguntar", recuerda("a"))
+        self.assertEqual(recuerda("b"), "")
+        self.c("respuesta", "1", "En un disco")
+        self.assertNotIn("copias", recuerda("a"))
+        self.c("callar", "2", "Ha dicho que la deje")
+        self.assertEqual(recuerda("a"), "")
 
     def test_recordar(self):
         def recuerda(entrada='{"session_id": "a"}'):

@@ -4,6 +4,12 @@ resumen: Cambios de cada versión de Curiosidad expandida y de Oficio expandido.
 ---
 Cada pieza tiene su propia versión. Las que empiezan por 0 están en pruebas. Las novedades de la memoria están en [su web](https://jjdeharo.github.io/memoria-expandida/novedades.html).
 
+## Curiosidad expandida 0.5.1 (30 de diciembre de 2026)
+
+Los agentes repiten en la misma sesión las preguntas que quedan sin contestar, como mucho cada media hora, hasta que la persona conteste o diga que las dejen. Antes solo las repetían otro día. En Claude Code, el recordatorio les indica cuáles son.
+
+Al actualizar, hay que sustituir `curiosidad.py` e incorporar los cambios del apartado «Preguntar a la persona» de `instrucciones.md`. El recordatorio de `settings.json` no cambia.
+
 ## Curiosidad expandida 0.5 (30 de diciembre de 2026)
 
 En el uso real, los agentes seguían sin preguntar. Esperaban a que acabase el trabajo, pero en una conversación larga no saben cuándo ocurre, porque lo decide la persona. Ahora preguntan en el momento en que les surge la duda, al final de la respuesta que estén dando.
